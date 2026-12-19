@@ -1,4 +1,4 @@
-import argparse
+﻿import argparse
 from experiments.run_cot import run as run_cot
 from experiments.run_tot import run as run_tot
 from src.evaluator import success_rate_mean_std
@@ -19,18 +19,23 @@ def summarize(payload: list[dict[str, object]]) -> dict[str, object]:
     }
 
 
-def main() -> None:
+def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Compare CoT and ToT-BFS.")
     parser.add_argument("--benchmark", required=True)
-    parser.add_argument("--seed", action="append", type=int, default=[42, 1234, 2026])
+    parser.add_argument("--seed", action="append", type=int, default=None)
     parser.add_argument("--output", default="results/comparison.json")
-    args = parser.parse_args()
+    return parser
 
-    cot = [run_cot(seed, args.benchmark) for seed in args.seed]
-    tot = [run_tot(seed, 5, args.benchmark) for seed in args.seed]
+
+def main() -> None:
+    args = build_parser().parse_args()
+    seeds = args.seed if args.seed is not None else [42, 1234, 2026]
+
+    cot = [run_cot(seed, args.benchmark) for seed in seeds]
+    tot = [run_tot(seed, 5, args.benchmark) for seed in seeds]
     payload = {
         "benchmark": args.benchmark,
-        "seeds": args.seeds if hasattr(args, "seeds") else args.seed,
+        "seeds": seeds,
         "cot": summarize(cot),
         "tot_bfs_b5": summarize(tot),
     }
@@ -39,3 +44,6 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+
+

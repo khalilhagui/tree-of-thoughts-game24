@@ -1,17 +1,24 @@
-"""Interfaces and prompt support for the student-authored CoT baseline.
+"""Interfaces, prompt support, and CoT baseline solver for Game of 24.
 
-The core solve_cot implementation is intentionally incomplete. Implementing the
-left-to-right CoT prompt/response behavior is the professor-required student
-authorship boundary.
+Implements the left-to-right Chain-of-Thought baseline over src/llm_client.py
+and validates outputs independently via src/evaluator.py.
+
+Limitations:
+- `seed` is accepted for experiment-runner compatibility but is intentionally
+  unused because `generate_text` does not accept a seed parameter; passing
+  `seed` does not make model outputs reproducible.
 """
 
 from __future__ import annotations
 
+import os
 import re
+import time
 from dataclasses import dataclass
+from typing import Any, Sequence
 
 from .evaluator import AttemptStatus, evaluate_attempt
-from .llm_client import ModelResponse
+from .llm_client import ModelResponse, create_model_client, generate_text
 
 
 @dataclass(frozen=True)
@@ -29,13 +36,13 @@ class CoTResult:
 
 
 def build_cot_prompt(numbers: list[int]) -> str:
-    """Build the baseline prompt without implementing the core solver."""
+    """Build the CoT prompt requesting step-by-step reasoning and a labeled final line."""
     values = " ".join(str(number) for number in numbers)
     return (
-        "Use all four numbers exactly once and only +, -, *, or /. "
-        "Explain intermediate reasoning, then give one final expression.\n\n"
+        "Use all four numbers exactly once and only +, -, *, or / to make 24. "
+        "Show your intermediate reasoning step by step first. "
+        "On the very last line, write exactly: Final expression: <expression>\n\n"
         f"Numbers: {values}\n"
-        "Final expression: "
     )
 
 
@@ -71,8 +78,67 @@ def classify_cot_response(
     )
 
 
-def solve_cot(*args: object, **kwargs: object) -> CoTResult:
-    """TODO: student implementation of the core CoT baseline."""
-    raise NotImplementedError(
-        "Core CoT implementation must be supplied by the student."
+def _extract_numbers(problem: Any) -> list[int]:
+    """Normalize a problem object, mapping, or sequence into a 4-int list."""
+    if isinstance(problem, dict) and "numbers" in problem:
+        raw_numbers: Sequence[Any] = problem["numbers"]
+    elif hasattr(problem, "numbers"):
+        raw_numbers = getattr(problem, "numbers")
+    elif isinstance(problem, (list, tuple)):
+        raw_numbers = problem
+    else:
+        raise TypeError(f"Unsupported problem format: {type(problem).__name__}")
+
+    numbers = [int(n) for n in raw_numbers]
+    if len(numbers) != 4:
+        raise ValueError(f"Expected exactly 4 numbers, got {len(numbers)}.")
+    return numbers
+
+
+def _resolve_model_id(model_id: str | None, default_model_id: str) -> str:
+    """Resolve the model ID from explicit argument, MODEL_ID env var, or client default."""
+    resolved = model_id or os.environ.get("MODEL_ID") or default_model_id
+    if not resolved:
+        raise ValueError("No model_id provided and MODEL_ID environment variable is not set.")
+    return resolved
+
+
+def solve_cot(
+    problem: Any,
+    seed: int | None = None,
+    *,
+    client: Any = None,
+    model_id: str | None = None,
+) -> CoTResult:
+    """Run the sequential Chain-of-Thought baseline on a 4-number problem.
+
+    Limitation: `seed` is accepted for runner compatibility only and is not
+    forwarded to `generate_text`, so outputs are not guaranteed reproducible.
+    """
+    _ = seed  # Limitation: unused because generate_text does not accept seed.
+    numbers = _extract_numbers(problem)
+
+    if client is None:
+        active_client, default_model_id = create_model_client()
+    else:
+        active_client = client
+        default_model_id = ""
+
+    resolved_model_id = _resolve_model_id(model_id, default_model_id)
+
+    # 1. Start timer
+    started_at = time.perf_counter()
+
+    # 2. Build CoT prompt
+    prompt = build_cot_prompt(numbers)
+
+    # 3. Call LLM client
+    response = generate_text(active_client, resolved_model_id, prompt)
+
+    # 4. Measure elapsed time and classify response
+    elapsed_seconds = time.perf_counter() - started_at
+    return classify_cot_response(
+        response=response,
+        numbers=numbers,
+        elapsed_seconds=elapsed_seconds,
     )
