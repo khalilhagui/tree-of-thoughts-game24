@@ -6,7 +6,7 @@ import os
 from dataclasses import dataclass
 
 from dotenv import load_dotenv
-from openai import OpenAI
+from openai import OpenAI, OpenAIError
 
 
 @dataclass(frozen=True)
@@ -16,6 +16,10 @@ class ModelResponse:
     text: str
     prompt_tokens: int | None
     completion_tokens: int | None
+
+
+class LLMRequestError(RuntimeError):
+    """Safe, provider-neutral wrapper for a failed model request."""
 
 
 def create_model_client() -> tuple[OpenAI, str]:
@@ -43,12 +47,22 @@ def generate_text(
     timeout_seconds: float = 60.0,
 ) -> ModelResponse:
     """Generate one text response and expose available usage data."""
-    response = client.chat.completions.create(
-        model=model_id,
-        messages=[{"role": "user", "content": prompt}],
-        temperature=temperature,
-        timeout=timeout_seconds,
-    )
+    try:
+        response = client.chat.completions.create(
+            model=model_id,
+            messages=[{"role": "user", "content": prompt}],
+            temperature=temperature,
+            timeout=timeout_seconds,
+        )
+    except OpenAIError as error:
+        code = getattr(error, "code", None)
+        if code == "credit_balance_exhausted":
+            raise LLMRequestError(
+                "The OpenAI account has no remaining API credits."
+            ) from error
+        raise LLMRequestError(
+            f"The model request failed: {type(error).__name__}"
+        ) from error
     content = response.choices[0].message.content or ""
     usage = response.usage
     return ModelResponse(

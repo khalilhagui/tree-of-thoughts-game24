@@ -89,6 +89,11 @@ py -m experiments.plot_results --comparison results/comparison.json
 Live commands require the student-authored core solvers and a valid local API key.
 They stop with an explicit `NotImplementedError` rather than inventing results.
 
+## Current API status
+
+The local key is configured, but live smoke testing returned HTTP 429:
+`credit_balance_exhausted`. Add API credits before executing model calls.
+
 ## Core implementation boundary
 
 The repository supplies prompt/extraction support and independent validation, but
