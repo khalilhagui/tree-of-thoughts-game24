@@ -47,12 +47,21 @@ def build_cot_prompt(numbers: list[int]) -> str:
 
 
 def extract_final_expression(text: str) -> str | None:
-    """Extract a marked final expression; no equation is accepted on trust."""
-    match = re.search(r"(?im)final\s+expression\s*[:=]?\s*(.+)", text)
+    """Extract a marked final expression, including common Markdown emphasis."""
+    match = re.search(
+        r"(?im)^\s*(?:[-*]\s*)?[*_`]{0,3}\s*final\s+expression"
+        r"\s*[*_`]{0,3}\s*[:=]\s*(.+)$",
+        text,
+    )
     if not match:
         return None
     candidate = match.group(1).strip().splitlines()[0]
-    candidate = candidate.rstrip(" .")
+    candidate = candidate.strip()
+    while candidate and candidate[0] in "*_`":
+        candidate = candidate[1:].lstrip()
+    while candidate and candidate[-1] in "*_`":
+        candidate = candidate[:-1]
+    candidate = candidate.strip().rstrip(" .")
     if "=" in candidate:
         candidate = candidate.split("=", 1)[0].strip()
     return candidate or None

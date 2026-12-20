@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 
 
-def bar_chart(labels: list[str], values: list[float], title: str) -> str:
+def bar_chart(labels: list[str], values: list[float | None], title: str) -> str:
     width, height = 720, 420
     margin = 60
     chart_height = height - 2 * margin
@@ -17,6 +17,16 @@ def bar_chart(labels: list[str], values: list[float], title: str) -> str:
     for index, (label, value) in enumerate(zip(labels, values)):
         bar_width = chart_width / max(len(values), 1) * 0.6
         x = margin + index * chart_width / len(values) + bar_width * 0.33
+        if value is None:
+            bars.append(
+                f'<rect x="{x:.1f}" y="{height - margin - 2:.1f}" width="{bar_width:.1f}" '
+                f'height="2" fill="#aab4bc"/>'
+                f'<text x="{x + bar_width / 2:.1f}" y="{height - margin - 10:.1f}" '
+                f'text-anchor="middle">N/A</text>'
+                f'<text x="{x + bar_width / 2:.1f}" y="{height - 25:.1f}" '
+                f'text-anchor="middle">{label}</text>'
+            )
+            continue
         bar_height = value * scale
         y = height - margin - bar_height
         bars.append(
@@ -51,12 +61,15 @@ def main() -> None:
 
     labels = ["CoT", "ToT BFS b=5"]
     values = [
-        payload["cot"]["mean_success_rate"],
-        payload["tot_bfs_b5"]["mean_success_rate"],
+        payload["cot"].get("mean_success_rate"),
+        payload["tot_bfs_b5"].get("mean_success_rate"),
     ]
     destination = Path(args.output)
     destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_text(bar_chart(labels, values, "Actual CoT vs ToT-BFS Success"), encoding="utf-8")
+    destination.write_text(
+        bar_chart(labels, values, "Measured success; N/A means no completed run"),
+        encoding="utf-8",
+    )
 
 
 if __name__ == "__main__":

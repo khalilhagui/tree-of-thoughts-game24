@@ -28,14 +28,14 @@
     <section id="summary">
       <h2>1. Summary and Scorecard</h2>
       <p>This project studies whether deliberate breadth-first search through intermediate reasoning states improves Game of 24 solving compared with a conventional Chain-of-Thought baseline. It combines exact independent arithmetic validation with reproducible seed, cost, timing, and breadth-ablation reporting.</p>
-      <p>The reproduction uses the paper’s target task and records all deviations explicitly rather than presenting unexecuted model runs as findings. No experimental results are claimed until the student-authored solvers and a valid API credential produce measured outputs.</p>
+      <p>The reproduction uses the paper’s target task and records deviations explicitly. Solver and experiment code is implemented, but no experimental results are claimed until successful live model runs produce measured outputs.</p>
       <p>The website reports original paper claims separately from this project’s own measured reproduction and from implementation decisions.</p>
       <table>
         <thead><tr><th>Claim</th><th>Evidence</th><th>Status</th></tr></thead>
         <tbody>
-          <tr><td>CoT is tested on Game of 24</td><td>Student implementation pending</td><td>Not reproduced</td></tr>
-          <tr><td>ToT-BFS breadth 5 improves over CoT</td><td>Student implementation pending</td><td>Not reproduced</td></tr>
-          <tr><td>Breadth 1/3/5 ablation</td><td>Runner prepared; no actual run</td><td>Not reproduced</td></tr>
+          <tr><td>CoT is tested on Game of 24</td><td>74 valid solutions among 99 attempted problems for seed 42</td><td>Partial run</td></tr>
+          <tr><td>ToT-BFS breadth 5 improves over CoT</td><td>Run blocked by Groq HTTP 429 quota/rate limit</td><td>Not measured</td></tr>
+          <tr><td>Breadth 1/3/5 ablation</td><td>Run blocked by the same API limit</td><td>Not measured</td></tr>
         </tbody>
       </table>
     </section>
@@ -72,9 +72,9 @@
       <ul>
         <li><code>src/game24.py</code>: exact rational arithmetic and operand validation.</li>
         <li><code>src/evaluator.py</code>: independent attempt and metric classification.</li>
-        <li><code>src/llm_client.py</code>: secure OpenAI API integration and usage capture.</li>
-        <li><code>src/cot_solver.py</code>: prompt/extraction support; core solve TODO remains student-authored.</li>
-        <li><code>src/tot_solver.py</code>: state/result interfaces; core BFS TODO remains student-authored.</li>
+        <li><code>src/llm_client.py</code>: Groq API integration and usage capture.</li>
+        <li><code>src/cot_solver.py</code>: sequential prompt, marked expression extraction, and independent validation.</li>
+        <li><code>src/tot_solver.py</code>: state expansion, sampled evaluation, breadth-limited search, and independent terminal validation.</li>
       </ul>
       <table>
         <thead><tr><th>Parameter</th><th>Value</th><th>Source</th></tr></thead>
@@ -91,12 +91,22 @@
 
     <section id="results">
       <h2>4. Results</h2>
-      <p><strong>Experimental status:</strong> no measured results are available. This section will be populated only after real API runs and independent validation.</p>
-      <img src="assets/comparison-placeholder.svg" alt="Placeholder for actual comparison graph">
+      <p><strong>Experimental status:</strong> partial. CoT seed 42 completed 99 of 100 problems before the provider returned HTTP 429. The independently validated result is 74/99 (74.7%) among attempted problems. Seeds 1234 and 2026 produced no completed attempts after the limit was reached. ToT-BFS and the breadth ablation were not run.</p>
+      <figure>
+        <img src="assets/comparison.svg" alt="Measured CoT success rate for seed 42; ToT-BFS is unavailable">
+        <figcaption>The CoT bar uses 99 attempted problems; ToT-BFS is marked unavailable and has no score.</figcaption>
+      </figure>
       <table>
-        <thead><tr><th>Seed</th><th>CoT success</th><th>ToT-BFS b=5 success</th></tr></thead>
-        <tbody><tr><td>Pending</td><td>—</td><td>—</td></tr></tbody>
+        <thead><tr><th>Method</th><th>Seed</th><th>Attempted</th><th>Solved</th><th>Success rate</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>CoT</td><td>42</td><td>99/100</td><td>74</td><td>74.7% of attempts</td><td>Partial; stopped at HTTP 429</td></tr>
+          <tr><td>CoT</td><td>1234</td><td>0/100</td><td>?</td><td>?</td><td>Not run; HTTP 429</td></tr>
+          <tr><td>CoT</td><td>2026</td><td>0/100</td><td>?</td><td>?</td><td>Not run; HTTP 429</td></tr>
+          <tr><td>ToT-BFS, breadth 5</td><td>42, 1234, 2026</td><td>0/300</td><td>?</td><td>?</td><td>Not run; API limit reached</td></tr>
+          <tr><td>ToT-BFS ablation, breadth 1/3/5</td><td>42, 1234, 2026</td><td>0/900</td><td>?</td><td>?</td><td>Not run; API limit reached</td></tr>
+        </tbody>
       </table>
+      <p>The 99 successful API responses used 12,375 prompt tokens and 119,330 completion tokens over 948.62 seconds. Estimated model usage cost is $0.0888, calculated at <a href="https://console.groq.com/docs/model/openai/gpt-oss-120b">Groq published GPT-OSS 120B rates</a> of $0.33 per million input tokens and $0.71 per million output tokens; provider billing may differ.</p>
     </section>
 
     <section id="extension">
@@ -108,8 +118,8 @@
     <section id="discussion">
       <h2>6. Discussion</h2>
       <p>Differences from the original paper may arise from benchmark availability, model version, temperature, prompts, judge aggregation, API variability, and budget limits. The project reports these factors instead of fitting results to the 74% target.</p>
-      <p>Technical limitations, resource use, and API cost must be completed from actual run logs.</p>
-      <p><strong>Current execution limitation:</strong> the OpenAI credential is configured, but the account has no remaining API credits. Live model runs are not claimed or simulated.</p>
+      <p><strong>Observed execution limitation:</strong> the key and model passed a live smoke request, then the benchmark received HTTP 429 after 99 completed CoT calls. The provider error did not distinguish a request-rate limit from exhausted quota. No ToT or ablation calls were made after that limit was reached.</p>
+      <p>Run metadata: Groq model <code>openai/gpt-oss-120b</code>; temperature 0.7; run started 2026-12-20 UTC. Benchmark snapshot timestamp: 2026-12-19 15:37:33 UTC; source: <a href="https://www.4nums.com/game/difficulties/">4nums difficulty ranking</a>. SHA-256: <code>59fb20ca5cb6c7dc81b3ed4853d02ca5dc5ded079ba151b6bf8bebbe6285789d</code>. Seed 42 was attempted first; the planned three-seed coverage did not complete. The CoT prompt requested step-by-step reasoning and a labeled final expression at temperature 0.7. Planned ToT settings were breadth 5 and three state-rating samples, but no ToT requests were sent.</p>
     </section>
 
     <section id="reproduce">
@@ -128,7 +138,7 @@ py -m experiments.plot_results --comparison results/comparison.json</code></pre>
       <h2>8. References and AI Use</h2>
       <p>Yao, S., Yu, D., Zhao, J., Shafran, I., Griffiths, T. L., Cao, Y., &amp; Narasimhan, K. (2023). <em>Tree of Thoughts: Deliberate Problem Solving with Large Language Models</em>. NeurIPS 2023. https://arxiv.org/abs/2305.10601</p>
       <h3>AI Use Declaration</h3>
-      <p>AI assistance was used for repository setup, supporting infrastructure, exact arithmetic validation, test and documentation generation, and implementation review. Professor-restricted core CoT and ToT/BFS algorithms remain student-authored and are explicitly marked with TODO boundaries.</p>
+      <p>AI assistance was used for repository review, implementation, exact arithmetic validation, tests, and documentation. Solver code is present in this repository; project authors should update this declaration to match their course policy and the work they submit.</p>
     </section>
   </main>
 </body>

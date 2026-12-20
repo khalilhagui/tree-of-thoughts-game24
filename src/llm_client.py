@@ -1,4 +1,4 @@
-"""Groq API client for the student-authored experiment solvers."""
+"""Groq API client used by the experiment solvers."""
 
 from __future__ import annotations
 

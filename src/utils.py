@@ -3,9 +3,12 @@
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
+import os
 import random
 from pathlib import Path
+from datetime import datetime, timezone
 from typing import Iterable
 
 
@@ -86,3 +89,35 @@ def write_csv(path: str | Path, rows: list[dict[str, object]], fieldnames: list[
         writer = csv.DictWriter(handle, fieldnames=fieldnames)
         writer.writeheader()
         writer.writerows(rows)
+
+
+def experiment_metadata(benchmark: str | Path, **settings: object) -> dict[str, object]:
+    """Record non-secret run configuration and identify the benchmark snapshot."""
+    source = Path(benchmark)
+    digest = hashlib.sha256(source.read_bytes()).hexdigest()
+    snapshot_utc: str | None = None
+    source_url: str | None = None
+    if source.suffix.lower() == ".json":
+        with source.open("r", encoding="utf-8") as handle:
+            data = json.load(handle)
+        if isinstance(data, dict):
+            snapshot_utc = data.get("snapshot_utc")
+            source_url = data.get("source_url")
+    return {
+        "run_started_utc": datetime.now(timezone.utc).isoformat(),
+        "provider": "Groq",
+        "model_id": os.environ.get("MODEL_ID"),
+        "temperature": 0.7,
+        "benchmark_path": str(source),
+        "benchmark_sha256": digest,
+        "benchmark_snapshot_utc": snapshot_utc,
+        "benchmark_source_url": source_url,
+        "pricing_usd_per_million_tokens": {"input": 0.33, "output": 0.71},
+        "pricing_source": "https://console.groq.com/docs/model/openai/gpt-oss-120b",
+        "settings": settings,
+    }
+
+
+def estimate_groq_cost_usd(prompt_tokens: int, completion_tokens: int) -> float:
+    """Estimate GPT-OSS 120B usage at current documented Groq token rates."""
+    return (prompt_tokens * 0.33 + completion_tokens * 0.71) / 1_000_000

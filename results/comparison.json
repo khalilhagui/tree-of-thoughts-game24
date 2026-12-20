@@ -1,0 +1,74 @@
+{
+  "api_limit_note": "Groq rate or quota limit reached (HTTP 429). Check account limits.",
+  "benchmark": "data/game24_901_1000.json",
+  "cot": {
+    "api_errors": [
+      "Groq rate or quota limit reached (HTTP 429). Check account limits.",
+      "Groq rate or quota limit reached (HTTP 429). Check account limits.",
+      "Groq rate or quota limit reached (HTTP 429). Check account limits."
+    ],
+    "attempted_problem_count": 99,
+    "attempted_seeds": [
+      42
+    ],
+    "benchmark_problem_count": 300,
+    "completion_tokens": 119330,
+    "estimated_cost_usd": 0.08880805,
+    "mean_success_rate": 74.74747474747475,
+    "observed_seeds": [
+      {
+        "attempted": 99,
+        "seed": 42,
+        "success_rate": 74.74747474747475
+      }
+    ],
+    "planned_seeds": [
+      42,
+      1234,
+      2026
+    ],
+    "prompt_tokens": 12375,
+    "seed_rates": [
+      74.74747474747475
+    ],
+    "status": "partial_api_limit",
+    "std_success_rate": 0.0
+  },
+  "metadata": {
+    "benchmark_path": "data\\game24_901_1000.json",
+    "benchmark_sha256": "59fb20ca5cb6c7dc81b3ed4853d02ca5dc5ded079ba151b6bf8bebbe6285789d",
+    "benchmark_snapshot_utc": "2026-12-19T15:37:33.565620+00:00",
+    "benchmark_source_url": "https://www.4nums.com/game/difficulties/",
+    "model_id": "openai/gpt-oss-120b",
+    "pricing_source": "https://console.groq.com/docs/model/openai/gpt-oss-120b",
+    "pricing_usd_per_million_tokens": {
+      "input": 0.33,
+      "output": 0.71
+    },
+    "provider": "Groq",
+    "run_started_utc": "2026-12-20T14:31:42.184646+00:00",
+    "settings": {
+      "seed": 42,
+      "solver": "cot"
+    },
+    "temperature": 0.7
+  },
+  "planned_seeds": [
+    42,
+    1234,
+    2026
+  ],
+  "tot_bfs_b5": {
+    "api_errors": [],
+    "attempted_problem_count": 0,
+    "benchmark_problem_count": 0,
+    "completion_tokens": 0,
+    "estimated_cost_usd": 0.0,
+    "mean_success_rate": null,
+    "observed_seeds": [],
+    "prompt_tokens": 0,
+    "seed_rates": [],
+    "status": "not_run_api_limit",
+    "std_success_rate": null
+  }
+}

@@ -34,6 +34,8 @@ class ToTResult:
     llm_calls: int
     states_expanded: int
     reason: str
+    prompt_tokens: int | None = 0
+    completion_tokens: int | None = 0
 
 
 # ASCII-only prefix to avoid encoding-dependent bullet parsing.
@@ -184,6 +186,7 @@ def expand_tot_state(
     target: float = 24.0,
     include_reverse_orderings: bool = True,
     llm_calls: list[int] | None = None,
+    token_usage: list[tuple[int | None, int | None]] | None = None,
 ) -> list[ToTState]:
     """Expand one ToTState into valid next ToTStates without pre-evaluation truncation."""
     if len(state.numbers) <= 1:
@@ -193,6 +196,8 @@ def expand_tot_state(
     response = generate_text(client, model_id, prompt)
     if llm_calls is not None:
         llm_calls.append(1)
+    if token_usage is not None:
+        token_usage.append((getattr(response, "prompt_tokens", None), getattr(response, "completion_tokens", None)))
 
     text = response.text if hasattr(response, "text") else str(response)
     equations = parse_candidate_equations(text)
@@ -254,6 +259,7 @@ def evaluate_tot_state(
     target: float = 24.0,
     samples: int = 3,
     llm_calls: list[int] | None = None,
+    token_usage: list[tuple[int | None, int | None]] | None = None,
 ) -> ToTState:
     """Rate a candidate state using `samples` (default 3) LLM judgments: sure/maybe/impossible."""
     if samples <= 0:
@@ -271,6 +277,8 @@ def evaluate_tot_state(
         response = generate_text(client, model_id, prompt)
         if llm_calls is not None:
             llm_calls.append(1)
+        if token_usage is not None:
+            token_usage.append((getattr(response, "prompt_tokens", None), getattr(response, "completion_tokens", None)))
         text = response.text if hasattr(response, "text") else str(response)
         ratings.append(_parse_rating(text))
 
@@ -367,6 +375,7 @@ def solve_tot(
 
     started_at = time.perf_counter()
     llm_calls: list[int] = []
+    token_usage: list[tuple[int | None, int | None]] = []
     states_expanded = 0
 
     frontier: list[ToTState] = [initial_state]
@@ -385,6 +394,7 @@ def solve_tot(
                 resolved_model_id,
                 target=target,
                 llm_calls=llm_calls,
+                token_usage=token_usage,
             )
             candidates.extend(expanded)
 
@@ -400,6 +410,7 @@ def solve_tot(
                 target=target,
                 samples=eval_samples,
                 llm_calls=llm_calls,
+                token_usage=token_usage,
             )
             evaluated.append(rated)
 
@@ -416,6 +427,8 @@ def solve_tot(
                         llm_calls=len(llm_calls),
                         states_expanded=states_expanded,
                         reason=verdict.reason,
+                        prompt_tokens=sum(p for p, _ in token_usage if p is not None),
+                        completion_tokens=sum(c for _, c in token_usage if c is not None),
                     )
 
         evaluated.sort(key=lambda s: s.heuristic_score, reverse=True)
@@ -430,4 +443,6 @@ def solve_tot(
         llm_calls=len(llm_calls),
         states_expanded=states_expanded,
         reason="No valid expression reaching target found within breadth/depth budget.",
+        prompt_tokens=sum(p for p, _ in token_usage if p is not None),
+        completion_tokens=sum(c for _, c in token_usage if c is not None),
     )

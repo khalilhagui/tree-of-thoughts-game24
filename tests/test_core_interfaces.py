@@ -4,8 +4,12 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from src.cot_solver import CoTResult, solve_cot
+from src.cot_solver import CoTResult, extract_final_expression, solve_cot
 from src.llm_client import ModelResponse
+
+
+def test_extract_final_expression_accepts_markdown_emphasis() -> None:
+    assert extract_final_expression("**Final expression:** **(7 * 4) - (10 - 6)**") == "(7 * 4) - (10 - 6)"
 
 
 def test_solve_cot_uses_mocked_generate_text_without_network() -> None:

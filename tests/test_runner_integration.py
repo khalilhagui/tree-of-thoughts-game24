@@ -58,7 +58,9 @@ def _invoke_seed_check(mod_name: str, mod: Any, monkeypatch: pytest.MonkeyPatch)
             override_args = parser.parse_args(["--seed", "123"])
 
         assert hasattr(default_args, "seed"), f"{mod_name} parser missing --seed"
-        assert override_args.seed == 123
+        # Runners accept repeated --seed flags, so argparse returns a list.
+        # Keep this check compatible with parsers that expose a scalar seed.
+        assert override_args.seed in (123, [123])
         return
 
     if callable(main_fn):

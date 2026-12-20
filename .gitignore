@@ -2,6 +2,7 @@
 *.py[cod]
 .venv/
 venv/
+.test-tmp/
 .env
 results/*.csv
 results/*.json

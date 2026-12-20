@@ -1,0 +1,31 @@
+{
+  "api_limit_note": "Groq rate or quota limit reached (HTTP 429). Check account limits.",
+  "breadth": 5,
+  "metadata": {
+    "benchmark_path": "data\\game24_901_1000.json",
+    "benchmark_sha256": "59fb20ca5cb6c7dc81b3ed4853d02ca5dc5ded079ba151b6bf8bebbe6285789d",
+    "benchmark_snapshot_utc": "2026-12-19T15:37:33.565620+00:00",
+    "benchmark_source_url": "https://www.4nums.com/game/difficulties/",
+    "model_id": "openai/gpt-oss-120b",
+    "pricing_source": "https://console.groq.com/docs/model/openai/gpt-oss-120b",
+    "pricing_usd_per_million_tokens": {
+      "input": 0.33,
+      "output": 0.71
+    },
+    "provider": "Groq",
+    "run_started_utc": "2026-12-20T14:31:42.184646+00:00",
+    "settings": {
+      "seed": 42,
+      "solver": "cot"
+    },
+    "temperature": 0.7
+  },
+  "method": "ToT-BFS",
+  "planned_seeds": [
+    42,
+    1234,
+    2026
+  ],
+  "rows": [],
+  "status": "not_run_api_limit"
+}

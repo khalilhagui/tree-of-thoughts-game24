@@ -1,0 +1,1593 @@
+[
+  {
+    "api_errors": [
+      "Groq rate or quota limit reached (HTTP 429). Check account limits."
+    ],
+    "benchmark": "data/game24_901_1000.json",
+    "completion_tokens": 119330,
+    "elapsed_seconds": 948.6173809,
+    "estimated_cost_usd": 0.08880805,
+    "metadata": {
+      "benchmark_path": "data\\game24_901_1000.json",
+      "benchmark_sha256": "59fb20ca5cb6c7dc81b3ed4853d02ca5dc5ded079ba151b6bf8bebbe6285789d",
+      "benchmark_snapshot_utc": "2026-12-19T15:37:33.565620+00:00",
+      "benchmark_source_url": "https://www.4nums.com/game/difficulties/",
+      "model_id": "openai/gpt-oss-120b",
+      "pricing_source": "https://console.groq.com/docs/model/openai/gpt-oss-120b",
+      "pricing_usd_per_million_tokens": {
+        "input": 0.33,
+        "output": 0.71
+      },
+      "provider": "Groq",
+      "run_started_utc": "2026-12-20T14:31:42.184646+00:00",
+      "settings": {
+        "seed": 42,
+        "solver": "cot"
+      },
+      "temperature": 0.7
+    },
+    "method": "CoT",
+    "problem_count": 100,
+    "prompt_tokens": 12375,
+    "rows": [
+      {
+        "completion_tokens": 377,
+        "elapsed_seconds": 0.9536796999998387,
+        "expression": "13 + 8 + 1 + 2",
+        "numbers": [
+          1,
+          2,
+          8,
+          13
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a pair of numbers that give a large portion of 24.  \n   - \\(13 + 8 = 21\\). This is already close to 24, leaving a remainder of \\(24 - 21 = 3\\).\n\n2. Use the remaining numbers (1 and 2) to make the needed remainder.  \n   - \\(1 + 2 = 3\\).\n\n3. Combine the two results:  \n   - \\(21 + 3 = 24\\).\n\n4. Write the whole calculation using each of the four numbers exactly once and only the allowed operators (+, \u2013, *, /).\n\n**Final expression:** 13 + 8 + 1 + 2",
+        "solved": true
+      },
+      {
+        "completion_tokens": 620,
+        "elapsed_seconds": 1.1688160999999582,
+        "expression": "(7*4)-(10-6)",
+        "numbers": [
+          4,
+          6,
+          7,
+          10
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. List the numbers: **4,\u202f6,\u202f7,\u202f10**.  \n2. Look for a way to get close to 24 with simple products, then adjust with addition or subtraction.  \n3. The product **7\u202f\u00d7\u202f4 = 28** is already near 24 (difference of 4).  \n4. We need to **subtract 4** from 28.  \n5. Using the remaining numbers **10** and **6**, we can make **10\u202f\u2212\u202f6 = 4**.  \n6. Combine the two parts: **(7\u202f\u00d7\u202f4)\u202f\u2212\u202f(10\u202f\u2212\u202f6) = 28\u202f\u2212\u202f4 = 24**.  \n7. All four numbers are used exactly once, and only the allowed operations (+,\u202f\u2212,\u202f\u00d7,\u202f\u00f7) appear.\n\n**Final expression:** (7*4)-(10-6)",
+        "solved": true
+      },
+      {
+        "completion_tokens": 1260,
+        "elapsed_seconds": 2.039585999999872,
+        "expression": "4*(11-3)-8",
+        "numbers": [
+          3,
+          4,
+          8,
+          11
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Start with the numbers **11** and **3**.  \n   Subtract them:\u2003\\(11-3 = 8\\).\n\n2. Multiply the result by **4** (the next unused number).  \n   \\(4 \\times 8 = 32\\).\n\n3. Finally, subtract the remaining number **8** from the product.  \n   \\(32 - 8 = 24\\).\n\nAll four numbers (3,\u202f4,\u202f8,\u202f11) have been used exactly once, and only the operations\u202f+,\u202f\u2212,\u202f\u00d7,\u202f\u00f7 were employed.\n\n**Final expression:** 4*(11-3)-8",
+        "solved": true
+      },
+      {
+        "completion_tokens": 1653,
+        "elapsed_seconds": 2.5418766000000232,
+        "expression": "5 * (11 - 5) - 6",
+        "numbers": [
+          5,
+          5,
+          6,
+          11
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a way to combine the numbers so that a simple multiplication and subtraction give 24.  \n2. Notice that \\(11-5 = 6\\).  \n3. Multiplying this result by the remaining 5 gives \\(5 \\times 6 = 30\\).  \n4. We still have the last number, 6, left to use. Subtracting it from 30 yields \\(30 - 6 = 24\\).  \n5. All four numbers (5,\u202f5,\u202f6,\u202f11) have been used exactly once, and only the allowed operations (+,\u202f\u2212,\u202f*,\u202f/) appear.\n\n**Final expression:** 5 * (11 - 5) - 6",
+        "solved": true
+      },
+      {
+        "completion_tokens": 438,
+        "elapsed_seconds": 0.8845480999998472,
+        "expression": "13 + 4 + 4 + 3",
+        "numbers": [
+          3,
+          4,
+          4,
+          13
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. The target number is 24.  \n2. Look for a way to split 24 into two parts that can be made from the given numbers.  \n3. One of the numbers is 13, so try to pair it with the remaining three numbers (3,\u202f4,\u202f4).  \n4. If we can make 11 from 3,\u202f4,\u202f4, then \\(13 + 11 = 24\\).  \n5. Adding the three remaining numbers directly gives \\(4 + 4 + 3 = 11\\).  \n6. Therefore the whole expression becomes \\(13 + (4 + 4 + 3) = 24\\).  \n7. No other operations (+, \u2013, *, /) are needed; using each number exactly once with addition already yields the target.\n\n**Final expression:** 13 + 4 + 4 + 3",
+        "solved": true
+      },
+      {
+        "completion_tokens": 1274,
+        "elapsed_seconds": 2.128399100000024,
+        "expression": "4*(5+1)*(13/13)",
+        "numbers": [
+          1,
+          4,
+          5,
+          13
+        ],
+        "prompt_tokens": 125,
+        "reason": "number_usage_mismatch",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a simple way to obtain 24 with three of the numbers.  \n   - \\(4 \\times (5+1) = 4 \\times 6 = 24\\).  \n   This already gives the target value, but we still have the number **13** left unused.\n\n2. To incorporate the remaining number without changing the value, we can multiply by a factor equal to\u202f1.  \n   - Any number divided by itself equals\u202f1, e.g. \\(\\dfrac{13}{13}=1\\).\n\n3. Multiply the expression from step\u202f1 by this neutral factor:  \n   \\[\n   4 \\times (5+1) \\times \\frac{13}{13}\n   \\]\n\n4. All four numbers (1,\u202f4,\u202f5,\u202f13) are used exactly once, and only the allowed operations (+,\u202f\u2212,\u202f*,\u202f/) appear.\n\n**Final expression:** 4*(5+1)*(13/13)",
+        "solved": false
+      },
+      {
+        "completion_tokens": 564,
+        "elapsed_seconds": 1.1841930999999022,
+        "expression": "(13-6)*3+3",
+        "numbers": [
+          3,
+          3,
+          6,
+          13
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a way to combine the numbers so that a subtraction gives a small integer that can be multiplied to approach 24.  \n2. Subtract the 6 from the 13:  \n\n   \\[\n   13 - 6 = 7\n   \\]\n\n3. Multiply this result by one of the 3\u2019s:  \n\n   \\[\n   7 \\times 3 = 21\n   \\]\n\n4. Add the remaining 3 to reach 24:  \n\n   \\[\n   21 + 3 = 24\n   \\]\n\nAll four numbers (13,\u202f6,\u202f3,\u202f3) have been used exactly once, and only the allowed operations (+,\u202f\u2212,\u202f*,\u202f/) were employed.\n\n**Final expression:** (13-6)*3+3",
+        "solved": true
+      },
+      {
+        "completion_tokens": 677,
+        "elapsed_seconds": 1.1381174999999075,
+        "expression": "12 + 6 + 4 + 2",
+        "numbers": [
+          2,
+          4,
+          6,
+          12
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. List the four numbers: 2,\u202f4,\u202f6,\u202f12.  \n2. Consider using addition only, because adding all four numbers might already give 24.  \n3. Compute the sum gradually:  \n\n   - First add 12 and 6 \u2192 12\u202f+\u202f6\u202f=\u202f18.  \n   - Add the next number, 4 \u2192 18\u202f+\u202f4\u202f=\u202f22.  \n   - Add the last number, 2 \u2192 22\u202f+\u202f2\u202f=\u202f24.  \n\n4. The result is exactly 24, and we have used each of the numbers exactly once, employing only the allowed operation \u201c+\u201d.\n\n**Final expression:** 12 + 6 + 4 + 2",
+        "solved": true
+      },
+      {
+        "completion_tokens": 622,
+        "elapsed_seconds": 1.240028700000039,
+        "expression": "(12 + 6) + (12 / 2)",
+        "numbers": [
+          2,
+          6,
+          12,
+          12
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a way to combine the numbers so that the total can reach 24.  \n2. Notice that adding 12 and 6 gives 18.  \n3. The remaining numbers are another 12 and a 2.  \n4. Dividing 12 by 2 yields 6.  \n5. Adding this 6 to the previous sum (18) gives 24.  \n\nThus the numbers 2,\u202f6,\u202f12,\u202f12 can be used exactly once with the allowed operations to obtain 24.\n\n**Final expression:** (12 + 6) + (12 / 2)",
+        "solved": true
+      },
+      {
+        "completion_tokens": 354,
+        "elapsed_seconds": 3.9542679999999564,
+        "expression": "(13+9)+(9-7)",
+        "numbers": [
+          7,
+          9,
+          9,
+          13
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a pair of numbers that add up close to 24.  \n   -\u202f13\u202f+\u202f9\u202f=\u202f22, which is only 2 short of 24.\n\n2. See if the remaining two numbers can produce the missing\u202f2.  \n   -\u202f9\u202f\u2212\u202f7\u202f=\u202f2, exactly the amount we need.\n\n3. Combine the results with addition:  \n   -\u202f(13\u202f+\u202f9)\u202f+\u202f(9\u202f\u2212\u202f7)\u202f=\u202f22\u202f+\u202f2\u202f=\u202f24.\n\nAll four numbers (7,\u202f9,\u202f9,\u202f13) are used exactly once, and only the allowed operations (+,\u202f\u2212) appear.\n\n**Final expression:** (13+9)+(9-7)",
+        "solved": true
+      },
+      {
+        "completion_tokens": 437,
+        "elapsed_seconds": 7.238006300000052,
+        "expression": "(11+5)*2-8",
+        "numbers": [
+          2,
+          5,
+          8,
+          11
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a way to combine the numbers so that a simple arithmetic chain reaches 24.  \n2. Notice that adding 11 and 5 gives 16.  \n3. Multiplying 16 by 2 doubles it to 32.  \n4. Subtracting the remaining number,\u202f8, from 32 brings the total down to 24.  \n\nThus we can arrange the four numbers (11,\u202f5,\u202f2,\u202f8) with the operators\u202f+,\u202f*,\u202f\u2013\u202fto obtain the target value.\n\n**Final expression:** (11+5)*2-8",
+        "solved": true
+      },
+      {
+        "completion_tokens": 535,
+        "elapsed_seconds": 7.224022700000205,
+        "expression": "(12-6)*(8/2)",
+        "numbers": [
+          2,
+          6,
+          8,
+          12
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a way to combine the four numbers with the allowed operations to reach 24.  \n2. Notice that a subtraction followed by a multiplication could work: if we can make two factors whose product is 24.  \n3. Compute a simple subtraction using two of the numbers:  \n   \\[\n   12 - 6 = 6\n   \\]  \n4. Compute a simple division using the remaining two numbers:  \n   \\[\n   8 \\div 2 = 4\n   \\]  \n5. Multiply the two results:  \n   \\[\n   6 \\times 4 = 24\n   \\]  \n\nAll four numbers (2,\u202f6,\u202f8,\u202f12) have been used exactly once, and only the operations\u202f+,\u202f\u2212,\u202f\u00d7,\u202f\u00f7 were employed.\n\n**Final expression:** (12-6)*(8/2)",
+        "solved": true
+      },
+      {
+        "completion_tokens": 665,
+        "elapsed_seconds": 7.686202800000046,
+        "expression": "(11-3)*(9-6)",
+        "numbers": [
+          3,
+          6,
+          9,
+          11
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a way to get a factor of\u202f3, because 24\u202f=\u202f8\u202f\u00d7\u202f3.  \n2. Using the numbers 9 and 6, we can obtain a 3 by subtraction:  \n   \\[\n   9-6 = 3\n   \\]\n3. Using the numbers 11 and 3, we can obtain an 8 by subtraction:  \n   \\[\n   11-3 = 8\n   \\]\n4. Multiply the two results together:  \n   \\[\n   (11-3)\\times(9-6) = 8 \\times 3 = 24\n   \\]\n\nAll four numbers (3,\u202f6,\u202f9,\u202f11) are used exactly once, and only the allowed operations (+,\u202f\u2212,\u202f*,\u202f/) appear.\n\n**Final expression:** (11-3)*(9-6)",
+        "solved": true
+      },
+      {
+        "completion_tokens": 740,
+        "elapsed_seconds": 7.6737203999998655,
+        "expression": "(9+3)*(12/6)",
+        "numbers": [
+          3,
+          6,
+          9,
+          12
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a way to create a factor of\u202f2, because many combinations of the given numbers can easily give 12.  \n2. Using the numbers 12 and 6, the division \\(12 \u00f7 6 = 2\\) gives exactly that factor of\u202f2.  \n3. Now we need the other factor to be 12, because \\(12 \u00d7 2 = 24\\).  \n4. The remaining numbers are 9 and 3. Adding them gives \\(9 + 3 = 12\\).  \n5. Multiply the two results: \\((9 + 3) \u00d7 (12 \u00f7 6) = 12 \u00d7 2 = 24\\).  \n\nAll four numbers (3,\u202f6,\u202f9,\u202f12) are used exactly once, and only the allowed operations (+,\u202f\u2212,\u202f*,\u202f/) appear.\n\n**Final expression:** (9+3)*(12/6)",
+        "solved": true
+      },
+      {
+        "completion_tokens": 1273,
+        "elapsed_seconds": 8.233905600000071,
+        "expression": "(13\u20119)*(5+1)",
+        "numbers": [
+          1,
+          5,
+          9,
+          13
+        ],
+        "prompt_tokens": 125,
+        "reason": "invalid_expression",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a way to obtain the factor **4** because 24 = 4\u202f\u00d7\u202f6.  \n2. Using the numbers 13 and 9 we can get 4 by subtraction:  \n\n   \\[\n   13 - 9 = 4\n   \\]\n\n3. Using the remaining numbers 5 and 1 we can get 6 by addition:  \n\n   \\[\n   5 + 1 = 6\n   \\]\n\n4. Multiply the two results together to reach 24:  \n\n   \\[\n   (13 - 9) \\times (5 + 1) = 4 \\times 6 = 24\n   \\]\n\nAll four numbers are used exactly once and only the allowed operations (+,\u202f\u2212,\u202f\u00d7) are employed.\n\n**Final expression:** (13\u20119)*(5+1)",
+        "solved": false
+      },
+      {
+        "completion_tokens": 350,
+        "elapsed_seconds": 7.144140999999763,
+        "expression": "11 + 3 + 4 + 6",
+        "numbers": [
+          3,
+          4,
+          6,
+          11
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Add the three smaller numbers first:  \n   \\(3 + 4 = 7\\)\n\n2. Add the fourth small number:  \n   \\(7 + 6 = 13\\)\n\n3. Now add the remaining number, 11, to the result obtained in step\u202f2:  \n   \\(13 + 11 = 24\\)\n\nThus we have used each of the numbers\u202f3,\u202f4,\u202f6,\u202f11 exactly once and only the addition operation.\n\n**Final expression:** 11 + 3 + 4 + 6",
+        "solved": true
+      },
+      {
+        "completion_tokens": 512,
+        "elapsed_seconds": 7.128055899999708,
+        "expression": "(11 + 1) * (9 - 7)",
+        "numbers": [
+          1,
+          7,
+          9,
+          11
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a way to create a factor of 12, because \\(12 \\times 2 = 24\\).  \n2. Adding two of the numbers can give 12: \\(11 + 1 = 12\\).  \n3. The remaining two numbers, 9 and 7, can be combined to make 2: \\(9 - 7 = 2\\).  \n4. Multiply the results of the two groups: \\(12 \\times 2 = 24\\).\n\nAll four numbers are used exactly once and only the allowed operations (+,\u202f\u2013,\u202f*,\u202f/) are employed.\n\n**Final expression:** (11 + 1) * (9 - 7)",
+        "solved": true
+      },
+      {
+        "completion_tokens": 1131,
+        "elapsed_seconds": 7.910658399999647,
+        "expression": "((10+5)/5)*8",
+        "numbers": [
+          5,
+          5,
+          8,
+          10
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Combine the two 5\u2019s with the 10 using addition and division:  \n   \\[\n   \\frac{10+5}{5}= \\frac{15}{5}=3\n   \\]\n\n2. Multiply the result by the remaining number,\u202f8:  \n   \\[\n   3 \\times 8 = 24\n   \\]\n\nAll four numbers (10,\u202f5,\u202f5,\u202f8) have been used exactly once, and only the allowed operations (+,\u202f/,\u202f*) appear.\n\n**Final expression:** ((10+5)/5)*8",
+        "solved": true
+      },
+      {
+        "completion_tokens": 527,
+        "elapsed_seconds": 7.437323900000138,
+        "expression": "9*1+3*5",
+        "numbers": [
+          1,
+          3,
+          5,
+          9
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a way to combine the numbers so that a simple product gives a value close to 24.  \n   - \\(9 \\times 1 = 9\\) (still far from 24)  \n   - \\(9 \\times 3 = 27\\) (just 3 too high)  \n   - \\(9 \\times 5 = 45\\) (much too high)  \n\n2. Consider using the remaining two numbers to **add** to the product we obtain.  \n   - If we keep the product \\(9 \\times 1 = 9\\), the remaining numbers are 3 and 5.  \n   - Their product is \\(3 \\times 5 = 15\\).\n\n3. Add the two products together:  \n   \\[\n   9 \\times 1 \\;+\\; 3 \\times 5 = 9 + 15 = 24\n   \\]\n\n4. This uses each of the numbers 1,\u202f3,\u202f5,\u202f9 exactly once and only the allowed operations (+,\u202f*).\n\n**Final expression:** 9*1+3*5",
+        "solved": true
+      },
+      {
+        "completion_tokens": 434,
+        "elapsed_seconds": 7.1855217000002085,
+        "expression": "13 + 9 + 12 / 6",
+        "numbers": [
+          6,
+          9,
+          12,
+          13
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a simple way to reach 24 with the four numbers.  \n2. Notice that adding two numbers that are close to 24 leaves a small remainder that could be supplied by the remaining two numbers.  \n3. Try the pair **13\u202f+\u202f9 = 22**. We then need **+2** to reach 24.  \n4. The remaining numbers are **12** and **6**. Their quotient is **12\u202f\u00f7\u202f6 = 2**, exactly the amount we need.  \n5. Combine the results:  \n\n   \\[\n   13 + 9 + \\frac{12}{6} = 13 + 9 + 2 = 24\n   \\]\n\nAll four numbers (6,\u202f9,\u202f12,\u202f13) are used exactly once, and only the allowed operations (+,\u202f/) appear.\n\n**Final expression:** 13 + 9 + 12 / 6",
+        "solved": true
+      },
+      {
+        "completion_tokens": 1642,
+        "elapsed_seconds": 8.653814199999943,
+        "expression": "(5*2 + 2) * 2",
+        "numbers": [
+          2,
+          2,
+          2,
+          5
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a way to obtain the factor **12**, because \\(12 \\times 2 = 24\\).  \n2. Using the numbers **5** and two of the **2**\u2019s we can make 12:  \n   \\[\n   5 \\times 2 + 2 = 10 + 2 = 12\n   \\]\n   This uses one 5 and two of the three 2\u2019s.  \n3. The remaining unused **2** can then be multiplied with the 12 we just formed:  \n   \\[\n   (5 \\times 2 + 2) \\times 2 = 12 \\times 2 = 24\n   \\]\n4. All four numbers (5, 2, 2, 2) have been used exactly once, and only the allowed operations (+,\u202f\u00d7) appear.\n\n**Final expression:** (5*2 + 2) * 2",
+        "solved": true
+      },
+      {
+        "completion_tokens": 406,
+        "elapsed_seconds": 7.261911500000224,
+        "expression": "6/(2-7/4)",
+        "numbers": [
+          2,
+          4,
+          6,
+          7
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. **Start with the numbers** 2,\u202f4,\u202f6,\u202f7.  \n2. Use division on 7 and 4:  \n   \\[\n   \\frac{7}{4}=1.75\n   \\]\n3. Subtract that result from 2:  \n   \\[\n   2-\\frac{7}{4}=2-1.75=0.25\n   \\]\n4. Finally, divide 6 by the value obtained in step\u202f3:  \n   \\[\n   \\frac{6}{0.25}=24\n   \\]\n\nAll four numbers have been used exactly once, and only the allowed operations (+,\u202f\u2212,\u202f\u00d7,\u202f\u00f7) appear.\n\n**Final expression:** 6/(2-7/4)",
+        "solved": true
+      },
+      {
+        "completion_tokens": 3072,
+        "elapsed_seconds": 11.317727399999967,
+        "expression": null,
+        "numbers": [
+          4,
+          4,
+          6,
+          13
+        ],
+        "prompt_tokens": 125,
+        "reason": "no_expression",
+        "reasoning": "",
+        "solved": false
+      },
+      {
+        "completion_tokens": 1465,
+        "elapsed_seconds": 9.492248300000028,
+        "expression": "(11+1)*(6/3)",
+        "numbers": [
+          1,
+          3,
+          6,
+          11
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. List the numbers: **1,\u202f3,\u202f6,\u202f11**.  \n2. Look for a way to get a product that equals 24, because multiplication often helps reach larger numbers.  \n3. Notice that \\(24 = 12 \\times 2\\).  \n4. Ask: can we make **12** from two of the numbers and **2** from the other two?  \n5. Using **11** and **1** we can form \\(11 + 1 = 12\\).  \n6. Using **6** and **3** we can form \\(6 \\div 3 = 2\\).  \n7. Multiply the two results: \\(12 \\times 2 = 24\\).  \n\nAll four numbers are used exactly once, and only the allowed operations (+,\u202f\u00f7,\u202f\u00d7) appear.\n\n**Final expression:** (11+1)*(6/3)",
+        "solved": true
+      },
+      {
+        "completion_tokens": 2493,
+        "elapsed_seconds": 13.618237900000167,
+        "expression": "(8*5)/(10/6)",
+        "numbers": [
+          5,
+          6,
+          8,
+          10
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a way to combine the four numbers so that a division cancels a factor and leaves 24.  \n2. Notice that \\(24 = 40 \\times \\frac{6}{10}\\).  \n3. The product \\(40\\) can be obtained from the two numbers **8** and **5**:\u2003\\(8 \\times 5 = 40\\).  \n4. The fraction \\(\\frac{6}{10}\\) uses the remaining numbers **6** and **10**.  \n5. Combining these two parts with a division gives:  \n\n\\[\n\\frac{8 \\times 5}{\\;10/6\\;} = \\frac{40}{10/6}=40 \\times \\frac{6}{10}=24\n\\]\n\nAll four numbers (5,\u202f6,\u202f8,\u202f10) are used exactly once, and only the allowed operations (+,\u202f\u2013,\u202f\u00d7,\u202f\u00f7) appear.\n\n**Final expression:** (8*5)/(10/6)",
+        "solved": true
+      },
+      {
+        "completion_tokens": 634,
+        "elapsed_seconds": 16.503910299999916,
+        "expression": "(8-2)*(8/2)",
+        "numbers": [
+          2,
+          2,
+          8,
+          8
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Use one\u202f8 and one\u202f2 in a subtraction:  \n   \\[\n   8-2 = 6\n   \\]\n\n2. Use the remaining\u202f8 and\u202f2 in a division:  \n   \\[\n   8 \\div 2 = 4\n   \\]\n\n3. Multiply the two results together:  \n   \\[\n   6 \\times 4 = 24\n   \\]\n\nAll four numbers (2,\u202f2,\u202f8,\u202f8) have been used exactly once, and only the allowed operations (+,\u202f\u2011,\u202f*,\u202f/) appear.\n\n**Final expression:** (8-2)*(8/2)",
+        "solved": true
+      },
+      {
+        "completion_tokens": 693,
+        "elapsed_seconds": 5.508496500000092,
+        "expression": "(13\u20119)*7\u20114",
+        "numbers": [
+          4,
+          7,
+          9,
+          13
+        ],
+        "prompt_tokens": 125,
+        "reason": "invalid_expression",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a way to create a small number from two of the given numbers that can later be combined with the remaining ones.  \n   - Subtracting 9 from 13 gives \\(13-9 = 4\\).\n\n2. Now we have the numbers: the result **4** (from step\u202f1), the original **7**, and the original **4**.\n\n3. Multiply the new 4 by 7:  \n   \\[\n   (13-9) \\times 7 = 4 \\times 7 = 28\n   \\]\n\n4. Subtract the remaining original 4 to reach 24:  \n   \\[\n   28 - 4 = 24\n   \\]\n\nAll four numbers (13,\u202f9,\u202f7,\u202f4) have been used exactly once, and only the allowed operations (+,\u202f\u2212,\u202f\u00d7,\u202f\u00f7) appear.\n\n**Final expression:** (13\u20119)*7\u20114",
+        "solved": false
+      },
+      {
+        "completion_tokens": 3072,
+        "elapsed_seconds": 4.211624099999881,
+        "expression": null,
+        "numbers": [
+          4,
+          5,
+          6,
+          8
+        ],
+        "prompt_tokens": 125,
+        "reason": "no_expression",
+        "reasoning": "",
+        "solved": false
+      },
+      {
+        "completion_tokens": 538,
+        "elapsed_seconds": 25.57770019999998,
+        "expression": "9 * 4 - (7 + 5)",
+        "numbers": [
+          4,
+          5,
+          7,
+          9
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a way to get a number larger than 24 that we can later reduce.  \n   Multiplying two of the numbers often gives a good start.\n\n2. Multiply **9** and **4**:  \n   \\[\n   9 \\times 4 = 36\n   \\]\n\n3. We still have the numbers **5** and **7** left.  \n   Adding them together gives:  \n   \\[\n   5 + 7 = 12\n   \\]\n\n4. Subtract the sum we just obtained from the product:  \n   \\[\n   36 - 12 = 24\n   \\]\n\nAll four numbers have been used exactly once, and only the allowed operations (+,\u202f\u2212,\u202f*,\u202f/) were employed.\n\n**Final expression:** 9 * 4 - (7 + 5)",
+        "solved": true
+      },
+      {
+        "completion_tokens": 2516,
+        "elapsed_seconds": 6.778852700000243,
+        "expression": "(12 - (7 - 3)) * 3",
+        "numbers": [
+          3,
+          3,
+          7,
+          12
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. I want to obtain the number\u202f24 using the four given numbers\u202f3,\u202f3,\u202f7,\u202f12 and only the operations\u202f+,\u202f\u2212,\u202f\u00d7,\u202f\u00f7.  \n2. Notice that\u202f24 can be written as\u202f\\(8 \\times 3\\).  \n3. I therefore try to make an\u202f8\u202ffrom the three numbers\u202f12,\u202f7,\u202f3, leaving the remaining\u202f3\u202fto be multiplied at the end.  \n4. From\u202f7\u202fand\u202f3\u202fI can get\u202f\\(7-3 = 4\\).  \n5. Subtracting this\u202f4\u202ffrom\u202f12\u202fgives\u202f\\(12-4 = 8\\).  \n6. Finally, multiply the obtained\u202f8\u202fby the last\u202f3\u202fto reach\u202f\\(8 \\times 3 = 24\\).  \n\nAll four numbers are used exactly once, and only the allowed operations are employed.\n\n**Final expression:** (12 - (7 - 3)) * 3",
+        "solved": true
+      },
+      {
+        "completion_tokens": 3072,
+        "elapsed_seconds": 19.686390800000027,
+        "expression": null,
+        "numbers": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "prompt_tokens": 125,
+        "reason": "no_expression",
+        "reasoning": "",
+        "solved": false
+      },
+      {
+        "completion_tokens": 1153,
+        "elapsed_seconds": 21.280634599999757,
+        "expression": "6*((7-3)*(3/3))",
+        "numbers": [
+          3,
+          3,
+          6,
+          7
+        ],
+        "prompt_tokens": 125,
+        "reason": "number_usage_mismatch",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a way to get the factor **4**, because \\(6 \\times 4 = 24\\).  \n2. From the numbers **7,\u202f3,\u202f3** we can make a 4:  \n   \\[\n   7 - 3 = 4\n   \\]\n3. The remaining **3** can be turned into **1** by dividing it by itself:  \n   \\[\n   \\frac{3}{3} = 1\n   \\]\n4. Multiply the 4 we obtained by this 1 \u2013 it stays 4:  \n   \\[\n   (7-3) \\times \\frac{3}{3} = 4 \\times 1 = 4\n   \\]\n5. Finally multiply by the unused **6** to reach 24:  \n   \\[\n   6 \\times \\bigl((7-3) \\times \\frac{3}{3}\\bigr) = 6 \\times 4 = 24\n   \\]\n\nAll four numbers (3,\u202f3,\u202f6,\u202f7) are used exactly once, and only the allowed operations (+,\u202f\u2013,\u202f*,\u202f/) appear.\n\n**Final expression:** 6*((7-3)*(3/3))",
+        "solved": false
+      },
+      {
+        "completion_tokens": 527,
+        "elapsed_seconds": 8.258401100000356,
+        "expression": "8*(4-1)*(4/4)",
+        "numbers": [
+          1,
+          4,
+          4,
+          8
+        ],
+        "prompt_tokens": 125,
+        "reason": "number_usage_mismatch",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a way to obtain 24 with the larger numbers first.  \n   - \\(8 \\times (4-1) = 8 \\times 3 = 24\\).  \n   This already gives 24, but we still have the unused second **4**.\n\n2. To keep the value 24 unchanged while using the remaining 4, we can multiply by a factor equal to 1.  \n   - The simplest way to make 1 from the leftover 4 is \\(\\dfrac{4}{4}=1\\).\n\n3. Combine the two parts:  \n   - Multiply the 24 we already have by this neutral factor:  \n     \\[\n     8 \\times (4-1) \\times \\frac{4}{4}=24 \\times 1 = 24.\n     \\]\n\nAll four numbers (1,\u202f4,\u202f4,\u202f8) are used exactly once, and only the allowed operations (+,\u202f\u2212,\u202f\u00d7,\u202f\u00f7) appear.\n\n**Final expression:** 8*(4-1)*(4/4)",
+        "solved": false
+      },
+      {
+        "completion_tokens": 538,
+        "elapsed_seconds": 5.57440859999997,
+        "expression": "12 + 7 * 2 - 2",
+        "numbers": [
+          2,
+          2,
+          7,
+          12
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Start with the numbers: 12,\u202f7,\u202f2,\u202f2.  \n2. Multiply 7 by one of the 2\u2019s:\u2003\\(7 \\times 2 = 14\\).  \n3. Add this product to 12:\u2003\\(12 + 14 = 26\\).  \n4. Subtract the remaining 2:\u2003\\(26 - 2 = 24\\).\n\nThus the expression that uses each number exactly once and only the allowed operations is:\n\n**Final expression: 12 + 7 * 2 - 2**",
+        "solved": true
+      },
+      {
+        "completion_tokens": 559,
+        "elapsed_seconds": 4.405147699999816,
+        "expression": "9*4-6-6",
+        "numbers": [
+          4,
+          6,
+          6,
+          9
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a product that gets close to 24.  \n   - Multiplying 9 and 4 gives \\(9 \\times 4 = 36\\).\n\n2. We still have the two 6\u2019s to use.  \n   - Subtracting a 6 from 36 reduces the total to \\(36 - 6 = 30\\).  \n   - Subtracting the second 6 brings it down further to \\(30 - 6 = 24\\).\n\n3. All four numbers (9,\u202f4,\u202f6,\u202f6) have been used exactly once, and only the allowed operations (+,\u202f\u2212,\u202f*,\u202f/) appear.\n\n**Final expression:** 9*4-6-6",
+        "solved": true
+      },
+      {
+        "completion_tokens": 495,
+        "elapsed_seconds": 4.147011799999746,
+        "expression": "12 * ((11 + 5) / 8)",
+        "numbers": [
+          5,
+          8,
+          11,
+          12
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a simple way to reach 24 with one of the numbers acting as a multiplier or divisor.  \n   - If we can make the value **2** from three of the numbers, then multiplying by **12** will give **24** (since \\(12 \\times 2 = 24\\)).\n\n2. Use the remaining three numbers **11, 5, 8** to try to obtain **2**.  \n   - Adding 11 and 5 gives 16.  \n   - Dividing 16 by 8 yields \\( \\frac{16}{8}=2\\).\n\n3. Combine the two parts:  \n   - First compute \\(11 + 5 = 16\\).  \n   - Then compute \\(\\frac{16}{8}=2\\).  \n   - Finally multiply the result by the unused number 12: \\(12 \\times 2 = 24\\).\n\nAll four numbers (5,\u202f8,\u202f11,\u202f12) are used exactly once, and only the allowed operations (+,\u202f/,\u202f*) are employed.\n\n**Final expression:** `12 * ((11 + 5) / 8)`",
+        "solved": true
+      },
+      {
+        "completion_tokens": 3072,
+        "elapsed_seconds": 7.8812479000002895,
+        "expression": null,
+        "numbers": [
+          6,
+          6,
+          7,
+          12
+        ],
+        "prompt_tokens": 125,
+        "reason": "no_expression",
+        "reasoning": "",
+        "solved": false
+      },
+      {
+        "completion_tokens": 1291,
+        "elapsed_seconds": 21.250859599999785,
+        "expression": "((9-1)*3)*(9/9)",
+        "numbers": [
+          1,
+          3,
+          9,
+          9
+        ],
+        "prompt_tokens": 125,
+        "reason": "number_usage_mismatch",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a simple way to obtain 24 with the numbers we have.  \n   - \\(8 \\times 3 = 24\\).  \n   - We can get an 8 from the numbers 9 and 1: \\(9-1 = 8\\).\n\n2. Using the remaining numbers (the other 9 and the 3) we must incorporate them without changing the value 24.  \n   - Multiplying by 1 leaves a number unchanged.  \n   - We can create 1 from the two 9\u2019s: \\(\\dfrac{9}{9} = 1\\).\n\n3. Combine the pieces:  \n   - First compute \\(9-1 = 8\\).  \n   - Multiply by 3: \\((9-1) \\times 3 = 8 \\times 3 = 24\\).  \n   - Finally multiply by the neutral factor \\(\\dfrac{9}{9}=1\\): \\(((9-1) \\times 3) \\times \\dfrac{9}{9} = 24 \\times 1 = 24\\).\n\nAll four numbers (9,\u202f9,\u202f3,\u202f1) are used exactly once, and only the operations +, \u2013, *, / are employed.\n\n**Final expression:** ((9-1)*3)*(9/9)",
+        "solved": false
+      },
+      {
+        "completion_tokens": 608,
+        "elapsed_seconds": 9.354273999999805,
+        "expression": "(6*2)*(6/3)",
+        "numbers": [
+          2,
+          3,
+          6,
+          6
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a way to combine the numbers so that a multiplication gives 24, because 24 is a multiple of many small integers.  \n2. Notice that \\(6 \\times 2 = 12\\).  \n3. Also notice that \\(6 \\div 3 = 2\\).  \n4. Multiplying the two results together gives \\(12 \\times 2 = 24\\).  \n5. All four numbers (6,\u202f2,\u202f6,\u202f3) have been used exactly once, and only the allowed operations (+,\u202f\u2212,\u202f\u00d7,\u202f\u00f7) appear.\n\n**Final expression:** (6*2)*(6/3)",
+        "solved": true
+      },
+      {
+        "completion_tokens": 358,
+        "elapsed_seconds": 5.093320499999663,
+        "expression": "10 + 9 + 3 + 2",
+        "numbers": [
+          2,
+          3,
+          9,
+          10
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. List the four numbers we must use: **2,\u202f3,\u202f9,\u202f10**.  \n2. Consider the simplest operation first: addition.  \n3. Add the two largest numbers:  \n   \\[\n   10 + 9 = 19\n   \\]  \n4. Add the next largest number to the result:  \n   \\[\n   19 + 3 = 22\n   \\]  \n5. Finally add the remaining number:  \n   \\[\n   22 + 2 = 24\n   \\]  \n6. All four numbers have been used exactly once and only the \u201c+\u201d operator was employed, satisfying the problem\u2019s constraints.\n\n**Final expression:** 10 + 9 + 3 + 2",
+        "solved": true
+      },
+      {
+        "completion_tokens": 684,
+        "elapsed_seconds": 3.3284409000002597,
+        "expression": "(12*4)/(10/5)",
+        "numbers": [
+          4,
+          5,
+          10,
+          12
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a way to get 24 by combining the numbers with the four basic operations.  \n2. Notice that \\(12 \\times 4 = 48\\). If we could divide this result by 2 we would obtain 24.  \n3. From the remaining numbers 10 and 5 we can form the value 2 because \\(10 \u00f7 5 = 2\\).  \n4. Putting these pieces together gives the expression \\((12 \\times 4) \u00f7 (10 \u00f7 5)\\).  \n5. Evaluate:  \n   - \\(12 \\times 4 = 48\\)  \n   - \\(10 \u00f7 5 = 2\\)  \n   - \\(48 \u00f7 2 = 24\\)  \n\nAll four numbers are used exactly once and only the allowed operators appear.\n\n**Final expression:** (12*4)/(10/5)",
+        "solved": true
+      },
+      {
+        "completion_tokens": 506,
+        "elapsed_seconds": 5.208294900000055,
+        "expression": "6*(11-7)*(8/8)",
+        "numbers": [
+          6,
+          7,
+          8,
+          11
+        ],
+        "prompt_tokens": 125,
+        "reason": "number_usage_mismatch",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a simple way to obtain 24 with a multiplication, because 24 is a multiple of many small integers.  \n2. Notice that \\(6 \\times 4 = 24\\). So we need to make the factor **4** from the remaining numbers 7,\u202f8,\u202f11.  \n3. From 7 and 11 we can get \\(11-7 = 4\\). That gives us the needed factor.  \n4. The number 8 is still unused. We can incorporate it without changing the value by multiplying by \\( \\frac{8}{8}=1\\).  \n5. Putting everything together:\n\n\\[\n6 \\times (11-7) \\times \\frac{8}{8}=6 \\times 4 \\times 1 = 24\n\\]\n\nAll four numbers (6,\u202f7,\u202f8,\u202f11) are used exactly once, and only the allowed operations (+,\u202f\u2212,\u202f*,\u202f/) are employed.\n\n**Final expression:** 6*(11-7)*(8/8)",
+        "solved": false
+      },
+      {
+        "completion_tokens": 595,
+        "elapsed_seconds": 5.3018504000001485,
+        "expression": "13*2-(3-1)",
+        "numbers": [
+          1,
+          2,
+          3,
+          13
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a way to combine two numbers so that the result is close to 24, then adjust with the remaining two numbers.  \n2. Multiplying the larger numbers often gives a good starting point.  \n3. \\(13 \\times 2 = 26\\) \u2013 this is only **2** above the target 24.  \n4. We still have the numbers **3** and **1** left.  \n5. Using them to make **2** will let us subtract that from 26 and reach 24:  \n   - \\(3 - 1 = 2\\)  \n\n6. Combine the results:  \n   - \\(26 - 2 = 24\\)  \n\nThus the required expression uses each of the numbers 1,\u202f2,\u202f3,\u202f13 exactly once and only the allowed operations.\n\n**Final expression:** 13*2-(3-1)",
+        "solved": true
+      },
+      {
+        "completion_tokens": 406,
+        "elapsed_seconds": 2.2311695000003056,
+        "expression": "7*2+(11-1)",
+        "numbers": [
+          1,
+          2,
+          7,
+          11
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a way to combine two numbers to get a value close to 24, then adjust with the remaining two numbers.  \n2. Multiplying 7 and 2 gives 14.  \n3. The remaining numbers are 11 and 1. Their difference,\u202f\\(11-1\\), equals 10.  \n4. Adding the two results:\u202f\\(14 + 10 = 24\\).  \n\nAll four numbers have been used exactly once, and only the allowed operations (+, \u2013, *, /) are employed.\n\n**Final expression:** 7*2+(11-1)",
+        "solved": true
+      },
+      {
+        "completion_tokens": 1079,
+        "elapsed_seconds": 6.811154600000009,
+        "expression": "(10+2)*(10/5)",
+        "numbers": [
+          2,
+          5,
+          10,
+          10
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a way to combine the numbers so that a simple multiplication yields 24.  \n2. Notice that \\(24 = 12 \\times 2\\).  \n3. We can obtain a **12** by adding two of the numbers: \\(10 + 2 = 12\\).  \n4. We can obtain a **2** by dividing the remaining two numbers: \\(\\dfrac{10}{5} = 2\\).  \n5. Multiply the two results: \\((10 + 2) \\times \\dfrac{10}{5} = 12 \\times 2 = 24\\).  \n\nAll four numbers (10,\u202f2,\u202f10,\u202f5) are used exactly once, and only the allowed operations (+, *, /) appear.\n\n**Final expression:** (10+2)*(10/5)",
+        "solved": true
+      },
+      {
+        "completion_tokens": 953,
+        "elapsed_seconds": 7.967528600000151,
+        "expression": "9*(11-9)+6",
+        "numbers": [
+          6,
+          9,
+          9,
+          11
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a way to combine two of the numbers to make a small integer that can be multiplied by another number.  \n2. Using the numbers 11 and 9, the subtraction \\(11-9\\) gives **2**.  \n3. Multiply this result by the remaining 9: \\(9 \\times 2 = 18\\).  \n4. We still have the number 6 left. Adding it to 18 yields \\(18 + 6 = 24\\).  \n\nAll four numbers (6,\u202f9,\u202f9,\u202f11) are used exactly once, and only the allowed operations (+,\u202f\u2212,\u202f*,\u202f/) are employed.\n\n**Final expression:** 9*(11-9)+6",
+        "solved": true
+      },
+      {
+        "completion_tokens": 527,
+        "elapsed_seconds": 7.162402500000098,
+        "expression": "6*(12/(10-7))",
+        "numbers": [
+          6,
+          7,
+          10,
+          12
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a simple way to reach 24 using the numbers.  \n   - Multiplying 6 by 4 gives 24, so try to make the factor **4** from the remaining numbers 7,\u202f10,\u202f12.\n\n2. See if the three numbers can combine to 4.  \n   - Notice that \\(10-7 = 3\\).  \n   - Then \\(12 \\div 3 = 4\\).  \n\n3. Combine the results:  \n   - The expression \\(12 \\div (10-7)\\) evaluates to 4.  \n   - Multiply this by the remaining number 6: \\(6 \\times 4 = 24\\).\n\nAll four numbers are used exactly once, and only the allowed operations (+, \u2013, *, /) appear.\n\n**Final expression:** 6*(12/(10-7))",
+        "solved": true
+      },
+      {
+        "completion_tokens": 329,
+        "elapsed_seconds": 5.010515599999962,
+        "expression": "13 + 6 + 3 + 2",
+        "numbers": [
+          2,
+          3,
+          6,
+          13
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. List the numbers we must use: **2,\u202f3,\u202f6,\u202f13**.  \n2. Consider simple combinations of addition, because addition preserves the numbers and is the easiest way to reach a relatively moderate target like 24.  \n3. Add the largest number (13) to the next largest (6):  \n\n   \\(13 + 6 = 19\\)\n\n4. Add the remaining numbers one by one:  \n\n   \\(19 + 3 = 22\\)  \n\n   \\(22 + 2 = 24\\)\n\n5. All four numbers have been used exactly once, and only the \u201c+\u201d operation was employed. The result is the desired target **24**.\n\n**Final expression:** 13 + 6 + 3 + 2",
+        "solved": true
+      },
+      {
+        "completion_tokens": 990,
+        "elapsed_seconds": 1.8286847000003945,
+        "expression": "5*2+7+7",
+        "numbers": [
+          2,
+          5,
+          7,
+          7
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a simple way to combine the numbers to reach 24.  \n2. Notice that using multiplication with the smallest numbers can give a moderate base:  \n   - \\(5 \\times 2 = 10\\)  \n\n3. We still have the two 7\u2019s left. Adding both of them to the product gives:  \n   - \\(10 + 7 + 7 = 24\\)  \n\n4. All four numbers (2,\u202f5,\u202f7,\u202f7) have been used exactly once, and only the allowed operations (+,\u202f*) appear.\n\n**Final expression:** 5*2+7+7",
+        "solved": true
+      },
+      {
+        "completion_tokens": 1203,
+        "elapsed_seconds": 8.067554199999904,
+        "expression": "(13+7)*(6/5)",
+        "numbers": [
+          5,
+          6,
+          7,
+          13
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a way to combine two numbers with addition (or subtraction) to get a round number that can be multiplied by a simple fraction made from the remaining two numbers.  \n2. Adding **13** and **7** gives **20**, a convenient factor of 24 (since \\(24 = 20 \\times 1.2\\)).  \n\n   \\[\n   13 + 7 = 20\n   \\]\n\n3. The remaining numbers are **6** and **5**. Form a fraction with them:\n\n   \\[\n   \\frac{6}{5} = 1.2\n   \\]\n\n4. Multiply the sum from step\u202f2 by the fraction from step\u202f3:\n\n   \\[\n   20 \\times \\frac{6}{5} = 20 \\times 1.2 = 24\n   \\]\n\nAll four numbers (5,\u202f6,\u202f7,\u202f13) are used exactly once, and only the allowed operations (+,\u202f*,\u202f/) appear.\n\n**Final expression:** (13+7)*(6/5)",
+        "solved": true
+      },
+      {
+        "completion_tokens": 998,
+        "elapsed_seconds": 11.520469300000059,
+        "expression": "12 + 6 * (13 - 11)",
+        "numbers": [
+          6,
+          11,
+          12,
+          13
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a simple difference that gives a small integer, because multiplying a small integer by another number can quickly reach 24.  \n   - \\(13-11 = 2\\)\u2003(uses 13 and 11)\n\n2. Use the remaining numbers 6 and 12.  \n   - Multiply the small result (2) by 6:\u2003\\(6 \\times 2 = 12\\)\u2003(uses 6)\n\n3. Now we have another 12 left, and we already have a 12 from the previous step.  \n   - Add the two 12s together:\u2003\\(12 + 12 = 24\\)\u2003(uses the remaining 12)\n\nAll four numbers (6,\u202f11,\u202f12,\u202f13) are used exactly once, and only the operations\u202f+,\u202f\u2212,\u202f\u00d7 are employed.\n\n**Final expression:** 12 + 6 * (13 - 11)",
+        "solved": true
+      },
+      {
+        "completion_tokens": 863,
+        "elapsed_seconds": 8.470797500000117,
+        "expression": "(8+4)*(6/3)",
+        "numbers": [
+          3,
+          4,
+          6,
+          8
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a way to combine the numbers so that a simple multiplication gives 24.  \n   Since \\(24 = 8 \\times 3\\) we might try to keep an \\(8\\) and a \\(3\\) together.\n\n2. The remaining numbers are \\(4\\) and \\(6\\).  \n   If we can turn \\(4\\) and \\(6\\) into a factor of **2**, then  \n   \\((8+4) \\times 2 = 12 \\times 2 = 24\\).\n\n3. To obtain the factor **2** from \\(6\\) and \\(3\\) we can use division:  \n   \\(\\displaystyle \\frac{6}{3}=2\\).\n\n4. Combine the two parts: add \\(8\\) and \\(4\\), then multiply by the result of \\(6/3\\).\n\n   \\[\n   (8+4) \\times \\frac{6}{3}=12 \\times 2 = 24\n   \\]\n\nAll four numbers are used exactly once, and only the allowed operations (+, *, /) appear.\n\n**Final expression:** (8+4)*(6/3)",
+        "solved": true
+      },
+      {
+        "completion_tokens": 3072,
+        "elapsed_seconds": 8.88505189999978,
+        "expression": null,
+        "numbers": [
+          5,
+          10,
+          12,
+          13
+        ],
+        "prompt_tokens": 125,
+        "reason": "no_expression",
+        "reasoning": "",
+        "solved": false
+      },
+      {
+        "completion_tokens": 3072,
+        "elapsed_seconds": 23.685844599999655,
+        "expression": null,
+        "numbers": [
+          1,
+          4,
+          4,
+          11
+        ],
+        "prompt_tokens": 125,
+        "reason": "no_expression",
+        "reasoning": "",
+        "solved": false
+      },
+      {
+        "completion_tokens": 3072,
+        "elapsed_seconds": 23.65153620000001,
+        "expression": null,
+        "numbers": [
+          1,
+          7,
+          10,
+          13
+        ],
+        "prompt_tokens": 125,
+        "reason": "no_expression",
+        "reasoning": "",
+        "solved": false
+      },
+      {
+        "completion_tokens": 853,
+        "elapsed_seconds": 20.824812800000018,
+        "expression": null,
+        "numbers": [
+          1,
+          2,
+          6,
+          10
+        ],
+        "prompt_tokens": 125,
+        "reason": "no_expression",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a way to combine the numbers so that a multiplication gives a value near 24.  \n   - Using 10\u202f\u00d7\u202fsomething is promising because 10\u202f\u00d7\u202f2\u202f=\u202f20 and 10\u202f\u00d7\u202f3\u202f=\u202f30, both close to 24.\n\n2. Try to create the factor **3** from the remaining numbers **2** and **1**:  \n   - \\(2 + 1 = 3\\).\n\n3. Multiply 10 by this result:  \n   - \\(10 \\times (2 + 1) = 10 \\times 3 = 30\\).\n\n4. We still have the number **6** left, which we can use to adjust the total down to 24:  \n   - Subtract 6 from 30: \\(30 - 6 = 24\\).\n\n5. All four numbers (10,\u202f2,\u202f1,\u202f6) have been used exactly once, and only the allowed operations (+,\u202f\u2212,\u202f\u00d7) appear.\n\n**Final expression:**  \nFinal expression: 10*(2+1)-6",
+        "solved": false
+      },
+      {
+        "completion_tokens": 1480,
+        "elapsed_seconds": 7.3505614999999125,
+        "expression": "(13-10)*(9-1)",
+        "numbers": [
+          1,
+          9,
+          10,
+          13
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a factorisation of\u202f24 that can be built from the four numbers.  \n   The factorizations of\u202f24 are:  \n   -\u202f1\u202f\u00d7\u202f24  \n   -\u202f2\u202f\u00d7\u202f12  \n   -\u202f3\u202f\u00d7\u202f8  \n   -\u202f4\u202f\u00d7\u202f6  \n\n2. Try to obtain the pair **3\u202f\u00d7\u202f8** because the numbers 13,\u202f10,\u202f9 and\u202f1 can easily give 3 and 8 by subtraction:  \n   -\u202f13\u202f\u2212\u202f10\u202f=\u202f3  \n   -\u202f9\u202f\u2212\u202f1\u202f=\u202f8  \n\n3. Multiply the two results:  \n   (13\u202f\u2212\u202f10)\u202f\u00d7\u202f(9\u202f\u2212\u202f1)\u202f=\u202f3\u202f\u00d7\u202f8\u202f=\u202f24  \n\nAll four numbers are used exactly once, and only the allowed operations (+,\u202f\u2212,\u202f\u00d7,\u202f\u00f7) appear.\n\n**Final expression:** (13-10)*(9-1)",
+        "solved": true
+      },
+      {
+        "completion_tokens": 400,
+        "elapsed_seconds": 10.195084899999983,
+        "expression": "(13+8)+(3*1)",
+        "numbers": [
+          1,
+          3,
+          8,
+          13
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a way to combine the numbers into two groups that each give a simple result.  \n   - Adding the two largest numbers gives a large base:\u202f\\(13+8 = 21\\).\n\n2. The remaining numbers, \\(3\\) and \\(1\\), can be combined with a multiplication that yields a small integer:  \n   - \\(3 \\times 1 = 3\\).\n\n3. Add the results of the two groups together:  \n   - \\(21 + 3 = 24\\).\n\nAll four numbers (1,\u202f3,\u202f8,\u202f13) have been used exactly once, and only the allowed operations (+,\u202f*) appear.\n\n**Final expression:** (13+8)+(3*1)",
+        "solved": true
+      },
+      {
+        "completion_tokens": 2618,
+        "elapsed_seconds": 5.919221099999959,
+        "expression": "(9 + 2 + 1) * 2",
+        "numbers": [
+          1,
+          2,
+          2,
+          9
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. List the numbers we have to use: **1,\u202f2,\u202f2,\u202f9**.  \n2. Look for a way to combine them so that the result is 24.  \n3. Notice that **24 = 12\u202f\u00d7\u202f2**.  \n4. Try to make **12** from three of the numbers and keep the remaining **2** for the multiplication.  \n5. Adding **9\u202f+\u202f2\u202f+\u202f1** gives **12**.  \n6. Multiply this sum by the last **2**:  \n\n   \\[\n   (9 + 2 + 1) \\times 2 = 12 \\times 2 = 24\n   \\]\n\nAll four numbers are used exactly once, and only the allowed operations (+ and\u202f*) are employed.\n\n**Final expression:** (9 + 2 + 1) * 2",
+        "solved": true
+      },
+      {
+        "completion_tokens": 964,
+        "elapsed_seconds": 18.74416969999993,
+        "expression": "(6+6)*(1+6/6)",
+        "numbers": [
+          1,
+          6,
+          6,
+          6
+        ],
+        "prompt_tokens": 125,
+        "reason": "number_usage_mismatch",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. **Add two of the 6\u2019s**  \n   \\[\n   6 + 6 = 12\n   \\]\n\n2. **Divide the remaining 6 by the last 6**  \n   \\[\n   \\frac{6}{6} = 1\n   \\]\n\n3. **Add the 1 (the original number) to the result of step\u202f2**  \n   \\[\n   1 + 1 = 2\n   \\]\n\n4. **Multiply the results of steps\u202f1 and\u202f3**  \n   \\[\n   12 \\times 2 = 24\n   \\]\n\nAll four numbers (1,\u202f6,\u202f6,\u202f6) have been used exactly once, and only the allowed operations (+,\u202f\u2212,\u202f*,\u202f/) were employed.\n\n**Final expression:** (6+6)*(1+6/6)",
+        "solved": false
+      },
+      {
+        "completion_tokens": 499,
+        "elapsed_seconds": 7.146935699999631,
+        "expression": "11 + 3*3 + 4",
+        "numbers": [
+          3,
+          3,
+          4,
+          11
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Use the two 3\u2019s together first.  \n   \\(3 \\times 3 = 9\\)\n\n2. Add the 4 to this product.  \n   \\(9 + 4 = 13\\)\n\n3. Finally add the remaining number, 11.  \n   \\(13 + 11 = 24\\)\n\nAll four numbers (3,\u202f3,\u202f4,\u202f11) have been used exactly once, and only the allowed operations (+,\u202f*, etc.) were employed.\n\n**Final expression:** 11 + 3*3 + 4",
+        "solved": true
+      },
+      {
+        "completion_tokens": 451,
+        "elapsed_seconds": 3.9585243999999875,
+        "expression": "(12 * 4) / (8 / 4)",
+        "numbers": [
+          4,
+          4,
+          8,
+          12
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a way to combine the numbers so that a division will reduce a larger product to 24.  \n2. Multiply the two larger numbers, 12 and 4, giving a product of\u202f48.  \n3. Use the remaining numbers, 8 and the other 4, to form a divisor that turns 48 into 24.  \n4. Dividing 8 by 4 yields 2.  \n5. Finally, divide the product 48 by this divisor 2:  \n\n\\[\n\\frac{12 \\times 4}{8 \\div 4}= \\frac{48}{2}=24\n\\]\n\nAll four numbers (4,\u202f4,\u202f8,\u202f12) are used exactly once, and only the allowed operations (+,\u202f\u2212,\u202f\u00d7,\u202f\u00f7) appear.\n\n**Final expression:** (12 * 4) / (8 / 4)",
+        "solved": true
+      },
+      {
+        "completion_tokens": 545,
+        "elapsed_seconds": 4.526634699999704,
+        "expression": "(12 * 6) / (13 - 10)",
+        "numbers": [
+          6,
+          10,
+          12,
+          13
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a way to combine two numbers to get a small divisor, because dividing a larger product by a small number often yields 24.  \n   - \\(13-10 = 3\\) is a simple small integer.\n\n2. Use the remaining two numbers, 12 and 6, to create a product that is a multiple of 3.  \n   - \\(12 \\times 6 = 72\\).\n\n3. Divide the product by the small divisor found in step\u202f1:  \n   - \\(\\dfrac{72}{3} = 24\\).\n\nAll four numbers (6,\u202f10,\u202f12,\u202f13) have been used exactly once, and only the allowed operations (+,\u202f\u2212,\u202f\u00d7,\u202f\u00f7) appear.\n\n**Final expression:** (12 * 6) / (13 - 10)",
+        "solved": true
+      },
+      {
+        "completion_tokens": 3072,
+        "elapsed_seconds": 7.708450800000264,
+        "expression": null,
+        "numbers": [
+          7,
+          8,
+          8,
+          12
+        ],
+        "prompt_tokens": 125,
+        "reason": "no_expression",
+        "reasoning": "",
+        "solved": false
+      },
+      {
+        "completion_tokens": 3072,
+        "elapsed_seconds": 23.41599079999969,
+        "expression": null,
+        "numbers": [
+          2,
+          7,
+          12,
+          13
+        ],
+        "prompt_tokens": 125,
+        "reason": "no_expression",
+        "reasoning": "",
+        "solved": false
+      },
+      {
+        "completion_tokens": 3072,
+        "elapsed_seconds": 24.507924999999886,
+        "expression": null,
+        "numbers": [
+          3,
+          4,
+          9,
+          13
+        ],
+        "prompt_tokens": 125,
+        "reason": "no_expression",
+        "reasoning": "",
+        "solved": false
+      },
+      {
+        "completion_tokens": 617,
+        "elapsed_seconds": 20.47557000000006,
+        "expression": "6*5-(4+2)",
+        "numbers": [
+          2,
+          4,
+          5,
+          6
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a product that is close to 24.  \n   - \\(6 \\times 5 = 30\\) is a good candidate because it is only 6 more than 24.\n\n2. We still have the numbers 4 and 2 to use.  \n   - If we can subtract a value of **6** from 30, we will reach 24.\n\n3. Combine the remaining numbers 4 and 2 with addition:  \n   - \\(4 + 2 = 6\\).\n\n4. Subtract this sum from the product found in step\u202f1:  \n   - \\(30 - 6 = 24\\).\n\n5. Write the whole expression using each number exactly once and only the allowed operations (+,\u202f\u2212,\u202f*,\u202f/):  \n\n\\[\n6 \\times 5 - (4 + 2) = 24\n\\]\n\n**Final expression:** 6*5-(4+2)",
+        "solved": true
+      },
+      {
+        "completion_tokens": 425,
+        "elapsed_seconds": 4.297841600000083,
+        "expression": "13*2-(8-6)",
+        "numbers": [
+          2,
+          6,
+          8,
+          13
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a way to get close to 24 with the larger numbers.  \n   - Multiplying 13 by 2 gives 26, which is only 2 away from 24.\n\n2. Use the remaining numbers (8 and 6) to create the needed adjustment of **\u20112**.  \n   - Subtracting 6 from 8 yields 2.\n\n3. Combine the two results:  \n   - Start with the product \\(13 \\times 2 = 26\\).  \n   - Subtract the difference \\(8 - 6 = 2\\).  \n\n4. Compute the final value:  \n   \\[\n   26 - 2 = 24\n   \\]\n\nAll four numbers (13,\u202f2,\u202f8,\u202f6) are used exactly once, and only the allowed operations (+,\u202f\u2011,\u202f*,\u202f/) are employed.\n\n**Final expression:** 13*2-(8-6)",
+        "solved": true
+      },
+      {
+        "completion_tokens": 1642,
+        "elapsed_seconds": 4.814250899999934,
+        "expression": "(10 - (7 - 5)) * 3",
+        "numbers": [
+          3,
+          5,
+          7,
+          10
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a way to obtain the factor **8**, because \\(8 \\times 3 = 24\\).  \n2. Using the numbers 10,\u202f7, and\u202f5 we can make 8:  \n   - Compute \\(7 - 5 = 2\\).  \n   - Subtract that result from 10: \\(10 - (7 - 5) = 10 - 2 = 8\\).  \n3. The remaining number is **3**, which can be multiplied by the 8 we just formed:  \n   - \\(8 \\times 3 = 24\\).\n\nAll four numbers (10,\u202f7,\u202f5,\u202f3) are used exactly once, and only the allowed operations (+,\u202f\u2013,\u202f*,\u202f/) are employed.\n\n**Final expression:** (10 - (7 - 5)) * 3",
+        "solved": true
+      },
+      {
+        "completion_tokens": 2334,
+        "elapsed_seconds": 14.651670899999772,
+        "expression": "(12*9+12)/5",
+        "numbers": [
+          5,
+          9,
+          12,
+          12
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a way to combine the numbers so that after a single division we obtain 24.  \n   Since 24\u202f\u00d7\u202f5\u202f=\u202f120, if we can make **120** from the three numbers 12,\u202f9 and\u202f12, then dividing by the remaining 5 will give 24.\n\n2. Check whether 12,\u202f9 and the other 12 can form 120:  \n   - Multiply 12\u202f\u00d7\u202f9\u202f=\u202f108.  \n   - Add the second 12: 108\u202f+\u202f12\u202f=\u202f120.\n\n3. Now we have the expression **(12\u202f\u00d7\u202f9\u202f+\u202f12)** which equals 120.\n\n4. Divide this result by the remaining number, 5:  \n   \\[\n   \\frac{12 \\times 9 + 12}{5}= \\frac{120}{5}=24.\n   \\]\n\nAll four numbers (12,\u202f9,\u202f12,\u202f5) are used exactly once, and only the allowed operations (+,\u202f*,\u202f/) appear.\n\n**Final expression:** (12*9+12)/5",
+        "solved": true
+      },
+      {
+        "completion_tokens": 878,
+        "elapsed_seconds": 15.762974400000076,
+        "expression": "(7+3)*2+4",
+        "numbers": [
+          2,
+          3,
+          4,
+          7
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. **Look for a product that gets close to 24.**  \n   Multiplying two of the numbers gives:  \n   - \\(7 \\times 3 = 21\\) (close, need +3)  \n   - \\(7 \\times 4 = 28\\) (a bit high, need \u20134)  \n   - \\(7 \\times 2 = 14\\) (need +10)  \n   - \\(4 \\times 3 = 12\\) (need +12)  \n   - \\(4 \\times 2 = 8\\) (need +16)  \n   - \\(3 \\times 2 = 6\\) (need +18)\n\n2. **Try to reach the missing amount with the two remaining numbers.**  \n   - From \\(7 \\times 3 = 21\\) we would need a **3** from the numbers 2 and 4, but neither \\(2+4\\), \\(4-2\\), \\(4/2\\) nor \\(2 \\times 4\\) equals 3.  \n   - From \\(7 \\times 4 = 28\\) we would need to subtract **4**, yet the pair 2 and 3 cannot make 4.  \n   - From \\(7 \\times 2 = 14\\) we would need **10** from 3 and 4; the only ways to combine 3 and 4 give 7, 12, 2, or 1.5 \u2013 none is 10.  \n\n3. **Consider using addition before multiplication.**  \n   Adding two numbers first can give a larger factor:  \n   - \\(7 + 3 = 10\\) \u2192 \\(10 \\times 2 = 20\\) \u2192 we still have a 4 left, and \\(20 + 4 = 24\\).  \n   This uses each of the numbers exactly once and only the allowed operators.\n\n4. **Verify the expression:**  \n   \\[\n   (7+3)\\times 2 + 4 = 10 \\times 2 + 4 = 20 + 4 = 24\n   \\]\n\n**Final expression:** (7+3)*2+4",
+        "solved": true
+      },
+      {
+        "completion_tokens": 2360,
+        "elapsed_seconds": 9.810293000000001,
+        "expression": "12/(5/2 - 2)",
+        "numbers": [
+          2,
+          2,
+          5,
+          12
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a way to make a small denominator so that dividing 12 by it yields 24 (since \\(12 \u00f7 0.5 = 24\\)).  \n2. To obtain \\(0.5\\) we can use the numbers 5, 2 and 2 as follows:  \n\n   \\[\n   \\frac{5}{2} - 2 = 2.5 - 2 = 0.5\n   \\]\n\n   - The fraction \\(\\frac{5}{2}\\) uses the 5 and one of the 2\u2019s.  \n   - Subtracting the remaining 2 gives the desired denominator \\(0.5\\).\n\n3. Now place this denominator under the 12:\n\n   \\[\n   12 \\div \\left(\\frac{5}{2} - 2\\right) = 12 \\div 0.5 = 24\n   \\]\n\nAll four numbers (12, 5, 2, 2) are used exactly once, and only the allowed operations (+, \u2013, *, /) appear.\n\n**Final expression:** 12/(5/2 - 2)",
+        "solved": true
+      },
+      {
+        "completion_tokens": 477,
+        "elapsed_seconds": 15.17444850000038,
+        "expression": "(12 / 3) * (9 - 3)",
+        "numbers": [
+          3,
+          3,
+          9,
+          12
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a way to combine the numbers so that a simple multiplication gives 24.  \n   Since \\(24 = 4 \\times 6\\), try to make a factor **4** from two of the numbers and a factor **6** from the other two.\n\n2. Using the numbers **12** and **3**, we can obtain  \n   \\[\n   \\frac{12}{3}=4\n   \\]\n\n3. Using the remaining numbers **9** and the other **3**, we can obtain  \n   \\[\n   9-3 = 6\n   \\]\n\n4. Multiply the two results:  \n   \\[\n   4 \\times 6 = 24\n   \\]\n\nAll four numbers (12,\u202f3,\u202f9,\u202f3) are used exactly once, and only the allowed operations (+,\u202f\u2212,\u202f*,\u202f/) appear.\n\n**Final expression:** (12 / 3) * (9 - 3)",
+        "solved": true
+      },
+      {
+        "completion_tokens": 1028,
+        "elapsed_seconds": 4.647205400000075,
+        "expression": "(9+3)*(4-2)",
+        "numbers": [
+          2,
+          3,
+          4,
+          9
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a way to combine the numbers so that a simple multiplication gives 24, because 24 is a multiple of many small integers.  \n2. Notice that \\(24 = 12 \\times 2\\).  \n3. We can obtain 12 from two of the numbers: \\(9 + 3 = 12\\).  \n4. The remaining two numbers are 4 and 2. Their difference is \\(4 - 2 = 2\\).  \n5. Multiply the results of steps\u202f3 and\u202f4: \\((9 + 3) \\times (4 - 2) = 12 \\times 2 = 24\\).  \n6. All four numbers (2,\u202f3,\u202f4,\u202f9) have been used exactly once, and only the allowed operations (+,\u202f-,\u202f*,\u202f/) are employed.\n\n**Final expression:** (9+3)*(4-2)",
+        "solved": true
+      },
+      {
+        "completion_tokens": 1503,
+        "elapsed_seconds": 9.965925200000129,
+        "expression": "12*3-(10+2)",
+        "numbers": [
+          2,
+          3,
+          10,
+          12
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a way to combine the numbers so that the result is 24.  \n2. Multiplying two of the numbers gives a relatively large value that we can later reduce.  \n   - \\(12 \\times 3 = 36\\) (uses 12 and 3).  \n3. We still have the numbers 10 and 2 left. Adding them gives:  \n   - \\(10 + 2 = 12\\) (uses 10 and 2).  \n4. Subtract the sum we just obtained from the product:  \n   - \\(36 - 12 = 24\\).  \n\nAll four numbers have been used exactly once, and only the allowed operations (+,\u202f\u2212,\u202f*,\u202f/) appear.\n\n**Final expression:** 12*3-(10+2)",
+        "solved": true
+      },
+      {
+        "completion_tokens": 432,
+        "elapsed_seconds": 10.44320579999976,
+        "expression": "12 + 6 + 3 + 3",
+        "numbers": [
+          3,
+          3,
+          6,
+          12
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. List the four numbers: **12,\u202f6,\u202f3,\u202f3**.  \n2. Look for a simple way to combine them with the allowed operations (+, \u2013, *, /) to reach 24.  \n3. Adding all four numbers together gives:  \n\n   \\[\n   12 + 6 + 3 + 3 = 24\n   \\]\n\n4. This uses each number exactly once, employs only the \u201c+\u201d operation (which is allowed), and the result is 24.\n\n**Final expression:** 12 + 6 + 3 + 3",
+        "solved": true
+      },
+      {
+        "completion_tokens": 830,
+        "elapsed_seconds": 4.145510100000138,
+        "expression": "(13-5)*(8-5)",
+        "numbers": [
+          5,
+          5,
+          8,
+          13
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a way to get a factor of 8, because 24 =\u202f8\u202f\u00d7\u202f3.  \n2. From the numbers we have, \\(13-5 = 8\\). That gives us the first factor **8**.\n\n3. We now need a factor of **3** from the remaining numbers \\(5\\) and \\(8\\).  \n4. Using subtraction again, \\(8-5 = 3\\). That supplies the second factor **3**.\n\n5. Multiply the two factors together:  \n   \\[\n   (13-5)\\times(8-5) = 8 \\times 3 = 24\n   \\]\n\nAll four numbers (13,\u202f5,\u202f8,\u202f5) are used exactly once, and only the allowed operations (+,\u202f\u2212,\u202f\u00d7,\u202f\u00f7) appear.\n\n**Final expression:** (13-5)*(8-5)",
+        "solved": true
+      },
+      {
+        "completion_tokens": 1829,
+        "elapsed_seconds": 8.405881000000136,
+        "expression": "2*(11-6+7)",
+        "numbers": [
+          2,
+          6,
+          7,
+          11
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a way to use the number **2** as a simple multiplier, because multiplying by 2 will double any result we can obtain from the other three numbers.  \n   To reach 24 we would need the other three numbers to combine to **12** (since\u202f2\u202f\u00d7\u202f12\u202f=\u202f24).\n\n2. Check whether the numbers **11,\u202f6,\u202f7** can be arranged with + and \u2013 (or * and /) to give 12.  \n   - Try adding them: 11\u202f+\u202f6\u202f+\u202f7\u202f=\u202f24 \u2192 too large.  \n   - Try subtracting one of them: 11\u202f+\u202f7\u202f\u2212\u202f6\u202f=\u202f12.  \n\n   This works: **11\u202f\u2212\u202f6\u202f+\u202f7\u202f=\u202f12**.\n\n3. Now multiply the result by the remaining number **2**:  \n\n   2\u202f\u00d7\u202f(11\u202f\u2212\u202f6\u202f+\u202f7)\u202f=\u202f2\u202f\u00d7\u202f12\u202f=\u202f24.\n\nAll four numbers are used exactly once, and only the allowed operations (+,\u202f\u2212,\u202f\u00d7,\u202f\u00f7) appear.\n\n**Final expression:** 2*(11-6+7)",
+        "solved": true
+      },
+      {
+        "completion_tokens": 270,
+        "elapsed_seconds": 12.271256399999857,
+        "expression": "(10+11)+(8-5)",
+        "numbers": [
+          5,
+          8,
+          10,
+          11
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Add the two larger numbers:  \n   \\(10 + 11 = 21\\)\n\n2. Use the remaining two numbers to create the difference that will bring the total to 24:  \n   \\(8 - 5 = 3\\)\n\n3. Add the results of steps\u202f1 and\u202f2:  \n   \\(21 + 3 = 24\\)\n\nThus the required expression is:\n\n**Final expression:** (10+11)+(8-5)",
+        "solved": true
+      },
+      {
+        "completion_tokens": 2439,
+        "elapsed_seconds": 4.511665900000025,
+        "expression": "6*5-(7-1)",
+        "numbers": [
+          1,
+          5,
+          6,
+          7
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a way to reach 24 using the four numbers\u202f1,\u202f5,\u202f6,\u202f7 with the allowed operations.  \n2. Multiplying two of the numbers gives a large base we can then adjust with the remaining two numbers.  \n3. \\(6 \\times 5 = 30\\) \u2013 this is close to 24, only 6 away.  \n4. The remaining numbers are 7 and 1. Their difference is \\(7 - 1 = 6\\).  \n5. Subtract this difference from the product:  \n   \\[\n   30 - 6 = 24\n   \\]  \n6. All four numbers have been used exactly once, and only the operations\u202f\\(*\\)\u202fand\u202f\\(-\\)\u202fwere employed.\n\n**Final expression:** 6*5-(7-1)",
+        "solved": true
+      },
+      {
+        "completion_tokens": 476,
+        "elapsed_seconds": 17.33507929999996,
+        "expression": "8*4-(6+2)",
+        "numbers": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. List the numbers we must use: **2,\u202f4,\u202f6,\u202f8**.  \n2. Since the target is 24, a good starting point is to see if a simple multiplication can get close.  \n   - The largest product we can make with two of the numbers is \\(8 \\times 4 = 32\\).  \n   - 32 is only 8 away from 24, which suggests we could subtract something that equals 8.  \n3. Look for a way to make 8 from the remaining two numbers (2 and 6).  \n   - Adding them: \\(6 + 2 = 8\\).  \n   - Multiplying them would give 12, which is not useful here.  \n4. Combine the two observations:  \n   - Multiply 8 and 4 to get 32.  \n   - Add 6 and 2 to get 8.  \n   - Subtract the second result from the first: \\(32 - 8 = 24\\).  \n\nAll four numbers are used exactly once, and only the allowed operations (+, \u2013, *, /) appear.\n\n**Final expression:** 8*4-(6+2)",
+        "solved": true
+      },
+      {
+        "completion_tokens": 375,
+        "elapsed_seconds": 2.8065553999999793,
+        "expression": "8*5-(8+8)",
+        "numbers": [
+          5,
+          8,
+          8,
+          8
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a way to combine the three 8\u2019s with the 5 so that the result is 24.  \n2. Multiplying 8 by 5 gives 40, which is close to 24.  \n3. To bring 40 down to 24 we need to subtract 16.  \n4. The remaining two 8\u2019s can be added together:\u202f8\u202f+\u202f8\u202f=\u202f16.  \n5. Subtract this sum from the product obtained in step\u202f2:\u202f40\u202f\u2212\u202f16\u202f=\u202f24.  \n\nThus the numbers 5,\u202f8,\u202f8,\u202f8 can be used exactly once with the allowed operations to reach 24.\n\n**Final expression:** 8*5-(8+8)",
+        "solved": true
+      },
+      {
+        "completion_tokens": 1595,
+        "elapsed_seconds": 5.69548930000019,
+        "expression": "6 * ((12 - 8) / (8 / 8))",
+        "numbers": [
+          6,
+          8,
+          8,
+          12
+        ],
+        "prompt_tokens": 125,
+        "reason": "number_usage_mismatch",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Since one of the numbers is **6**, a convenient way to reach 24 is to obtain a factor of **4** from the remaining three numbers (because \\(6 \\times 4 = 24\\)).\n\n2. Look at the three numbers **12, 8, 8** and try to combine them to make 4.\n   - Subtracting the two 8\u2019s gives 0, which is not useful.\n   - Dividing the two 8\u2019s gives 1, which is promising because dividing by 1 leaves any other value unchanged.\n   - Using the 12 together with one 8: \\(12 - 8 = 4\\).  \n     So we already have a 4, but we still need to use the second 8.\n\n3. To incorporate the second 8 without changing the value 4, we can divide the 4 by the result of \\(8 \u00f7 8\\):\n   \\[\n   \\frac{12 - 8}{\\,8 \u00f7 8\\,} = \\frac{4}{1} = 4\n   \\]\n   This uses **all three numbers** (12, 8, 8) exactly once and yields the needed factor 4.\n\n4. Finally multiply this factor by the remaining number **6**:\n   \\[\n   6 \\times \\left(\\frac{12 - 8}{\\,8 \u00f7 8\\,}\\right) = 6 \\times 4 = 24\n   \\]\n\nThus the four numbers 6,\u202f8,\u202f8,\u202f12 can be combined with the allowed operations to make 24.\n\n**Final expression:** 6 * ((12 - 8) / (8 / 8))",
+        "solved": false
+      },
+      {
+        "completion_tokens": 929,
+        "elapsed_seconds": 11.941463900000144,
+        "expression": "(10 - 4) * (13 - 9)",
+        "numbers": [
+          4,
+          9,
+          10,
+          13
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a way to combine the numbers so that a simple multiplication yields 24.  \n2. Notice that \\(24 = 6 \\times 4\\).  \n3. Check if we can make a 6 from two of the numbers and a 4 from the other two using only the allowed operations.  \n4. Using the numbers **10** and **4** we can get \\(10 - 4 = 6\\).  \n5. Using the numbers **13** and **9** we can get \\(13 - 9 = 4\\).  \n6. Multiply the two results: \\((10 - 4) \\times (13 - 9) = 6 \\times 4 = 24\\).  \n\nAll four numbers are used exactly once, and only subtraction and multiplication (which are among the allowed operations) are employed.\n\n**Final expression:** (10 - 4) * (13 - 9)",
+        "solved": true
+      },
+      {
+        "completion_tokens": 3072,
+        "elapsed_seconds": 9.444327000000158,
+        "expression": null,
+        "numbers": [
+          7,
+          7,
+          8,
+          11
+        ],
+        "prompt_tokens": 125,
+        "reason": "no_expression",
+        "reasoning": "",
+        "solved": false
+      },
+      {
+        "completion_tokens": 3072,
+        "elapsed_seconds": 23.939551500000107,
+        "expression": null,
+        "numbers": [
+          3,
+          4,
+          6,
+          6
+        ],
+        "prompt_tokens": 125,
+        "reason": "no_expression",
+        "reasoning": "",
+        "solved": false
+      },
+      {
+        "completion_tokens": 514,
+        "elapsed_seconds": 20.482365099999697,
+        "expression": "(10*3) - 7 + 1",
+        "numbers": [
+          1,
+          3,
+          7,
+          10
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. List the numbers: **1, 3, 7, 10**.  \n2. Look for a way to get close to 24 using multiplication, because it raises the total quickly.  \n3. Multiplying the two larger numbers gives a good start:  \n\n   \\[\n   10 \\times 3 = 30\n   \\]\n\n4. We now have the result **30** and still need to use **7** and **1** exactly once each, while bringing the total down to **24**.  \n5. Subtracting 7 from 30 gives:\n\n   \\[\n   30 - 7 = 23\n   \\]\n\n6. We are now at **23**; adding the remaining number **1** reaches the target:\n\n   \\[\n   23 + 1 = 24\n   \\]\n\nAll four numbers have been used exactly once, and only the allowed operations (+,\u202f\u2212,\u202f\u00d7,\u202f\u00f7) appear.\n\n**Final expression:** (10*3) - 7 + 1",
+        "solved": true
+      },
+      {
+        "completion_tokens": 889,
+        "elapsed_seconds": 4.776410399999804,
+        "expression": "(12-9)*(4*2)",
+        "numbers": [
+          2,
+          4,
+          9,
+          12
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a way to create a factor of\u202f3, because \\(24 = 3 \\times 8\\).  \n2. Using the numbers 12 and 9, the subtraction \\(12 - 9\\) gives **3**.  \n3. Using the remaining numbers 4 and 2, the multiplication \\(4 \\times 2\\) gives **8**.  \n4. Multiply the two results: \\(3 \\times 8 = 24\\).\n\nAll four numbers (2,\u202f4,\u202f9,\u202f12) are used exactly once and only the allowed operations (+,\u202f\u2212,\u202f*,\u202f/) appear.\n\n**Final expression:** (12-9)*(4*2)",
+        "solved": true
+      },
+      {
+        "completion_tokens": 1934,
+        "elapsed_seconds": 9.232746700000007,
+        "expression": "10 * 3 - 3 * 2",
+        "numbers": [
+          2,
+          3,
+          3,
+          10
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a way to combine the numbers so that a product can be reduced by another product, because 24 is a multiple of 3 and 2.  \n2. Try the product of the largest number with one of the 3\u2019s:  \n   \\[\n   10 \\times 3 = 30\n   \\]\n3. Now see what must be subtracted from 30 to reach 24:  \n   \\[\n   30 - 24 = 6\n   \\]\n4. The remaining numbers are the other 3 and the 2. Their product is exactly 6:  \n   \\[\n   3 \\times 2 = 6\n   \\]\n5. Subtract this product from the first product:  \n   \\[\n   30 - 6 = 24\n   \\]\n\nAll four numbers (2,\u202f3,\u202f3,\u202f10) have been used exactly once, and only the allowed operations (+,\u202f\u2212,\u202f*,\u202f/) appear.\n\n**Final expression:** 10 * 3 - 3 * 2",
+        "solved": true
+      },
+      {
+        "completion_tokens": 325,
+        "elapsed_seconds": 13.1022581000002,
+        "expression": "11 + 5 + 4 + 4",
+        "numbers": [
+          4,
+          4,
+          5,
+          11
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Add the two larger numbers:  \n   \\(11 + 5 = 16\\)\n\n2. Add the two smaller numbers:  \n   \\(4 + 4 = 8\\)\n\n3. Add the two results together:  \n   \\(16 + 8 = 24\\)\n\nAll four numbers (4,\u202f4,\u202f5,\u202f11) have been used exactly once, and only the addition operation was employed.\n\n**Final expression:** 11 + 5 + 4 + 4",
+        "solved": true
+      },
+      {
+        "completion_tokens": 2512,
+        "elapsed_seconds": 4.910422500000095,
+        "expression": "(13 - 10) * (12 - 4)",
+        "numbers": [
+          4,
+          10,
+          12,
+          13
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a way to combine the four numbers with only the four basic operations so that the result is 24.  \n2. Notice that a product of two differences can give a relatively small integer, because subtraction can reduce the size of the numbers before multiplying.  \n3. Compute the possible differences:  \n\n   - \\(13-10 = 3\\)  \n   - \\(13-12 = 1\\)  \n   - \\(13-4 = 9\\)  \n   - \\(12-10 = 2\\)  \n   - \\(12-4 = 8\\)  \n   - \\(10-4 = 6\\)\n\n4. Now look for two of these differences whose product equals 24.  \n   - \\(3 \\times 8 = 24\\) \u2013 perfect!  \n\n5. The two differences that give 3 and 8 are:  \n\n   - \\(13-10 = 3\\)  \n   - \\(12-4 = 8\\)\n\n6. Multiply these two results together, using each original number exactly once:\n\n\\[\n(13 - 10) \\times (12 - 4) = 3 \\times 8 = 24\n\\]\n\nAll four numbers (13,\u202f10,\u202f12,\u202f4) are used once, and only the allowed operations (+,\u202f\u2212,\u202f\u00d7,\u202f\u00f7) appear.\n\n**Final expression:** (13 - 10) * (12 - 4)",
+        "solved": true
+      },
+      {
+        "completion_tokens": 735,
+        "elapsed_seconds": 17.66649490000009,
+        "expression": "(6/2)*(4+4)",
+        "numbers": [
+          2,
+          4,
+          4,
+          6
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a way to combine the numbers so that a simple multiplication gives 24.  \n   Since \\(24 = 3 \\times 8\\), try to obtain a factor **3** from one pair of numbers and a factor **8** from the other pair.\n\n2. From the numbers **6** and **2** we can get  \n   \\[\n   \\frac{6}{2}=3\n   \\]\n\n3. From the two **4**\u2019s we can get  \n   \\[\n   4+4 = 8\n   \\]\n\n4. Multiply the two results:  \n   \\[\n   3 \\times 8 = 24\n   \\]\n\nAll four numbers (2,\u202f4,\u202f4,\u202f6) are used exactly once, and only the allowed operations (+,\u202f\u2212,\u202f\u00d7,\u202f\u00f7) appear.\n\n**Final expression:** (6/2)*(4+4)",
+        "solved": true
+      },
+      {
+        "completion_tokens": 3072,
+        "elapsed_seconds": 8.655477000000246,
+        "expression": null,
+        "numbers": [
+          5,
+          6,
+          6,
+          8
+        ],
+        "prompt_tokens": 125,
+        "reason": "no_expression",
+        "reasoning": "",
+        "solved": false
+      },
+      {
+        "completion_tokens": 607,
+        "elapsed_seconds": 20.403525199999876,
+        "expression": "(12*12)/(5+1)",
+        "numbers": [
+          1,
+          5,
+          12,
+          12
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a way to combine the two 12\u2019s so that they give a large number that can later be reduced to 24.  \n   Multiplying them gives \\(12 \\times 12 = 144\\).\n\n2. To bring 144 down to 24 we need to divide by 6, because \\(144 \u00f7 6 = 24\\).\n\n3. The remaining numbers are 5 and 1.  \n   Adding them yields \\(5 + 1 = 6\\), exactly the divisor we need.\n\n4. Assemble the pieces: put the product of the two 12\u2019s in the numerator and the sum of 5 and 1 in the denominator.\n\n\\[\n\\frac{12 \\times 12}{5 + 1} = \\frac{144}{6} = 24\n\\]\n\nAll four numbers (1,\u202f5,\u202f12,\u202f12) are used exactly once, and only the allowed operations (+,\u202f\u2013,\u202f*,\u202f/) appear.\n\n**Final expression:** (12*12)/(5+1)",
+        "solved": true
+      },
+      {
+        "completion_tokens": 1211,
+        "elapsed_seconds": 6.3772821000002295,
+        "expression": "(5 + 3 - 2) * 4",
+        "numbers": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. I want to obtain 24 using the numbers 2,\u202f3,\u202f4,\u202f5 each exactly once with the operations\u202f+,\u202f\u2212,\u202f*,\u202f/.  \n2. Notice that \\(4\\) is a factor of 24, because \\(24 = 6 \\times 4\\).  \n3. Therefore, if I can make the number **6** from the remaining three numbers (2,\u202f3,\u202f5), I can then multiply by 4 to reach 24.  \n4. Using only addition and subtraction, the three numbers can indeed give 6:  \n\n   \\[\n   5 + 3 - 2 = 8 - 2 = 6\n   \\]\n\n5. Now multiply this result by the unused number\u202f4:\n\n   \\[\n   (5 + 3 - 2) \\times 4 = 6 \\times 4 = 24\n   \\]\n\nAll four numbers are used exactly once, and only the allowed operations (+,\u202f\u2212,\u202f*) are employed.\n\n**Final expression:** (5 + 3 - 2) * 4",
+        "solved": true
+      },
+      {
+        "completion_tokens": 530,
+        "elapsed_seconds": 8.103351800000382,
+        "expression": "9*3-(13-10)",
+        "numbers": [
+          3,
+          9,
+          10,
+          13
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a product that is close to 24.  \n   - \\(9 \\times 3 = 27\\) \u2013 only 3 away from 24.  \n\n2. We need to subtract 3 from this product to reach 24.  \n\n3. Using the remaining numbers 13 and 10, we can create the value 3:  \n   - \\(13 - 10 = 3\\)\n\n4. Combine the two parts:  \n   - Start with the product \\(9 \\times 3 = 27\\)  \n   - Subtract the result of \\(13 - 10\\) (which is 3)  \n\n5. The full expression becomes:  \n\n\\[\n9 \\times 3 - (13 - 10) = 27 - 3 = 24\n\\]\n\nAll four numbers (3,\u202f9,\u202f10,\u202f13) are used exactly once, and only the allowed operations (+,\u202f\u2013,\u202f*,\u202f/) are employed.\n\n**Final expression:** 9*3-(13-10)",
+        "solved": true
+      },
+      {
+        "completion_tokens": 918,
+        "elapsed_seconds": 5.581823299999996,
+        "expression": "(10-7)*(4+4)",
+        "numbers": [
+          4,
+          4,
+          7,
+          10
+        ],
+        "prompt_tokens": 125,
+        "reason": "valid",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. List the numbers: 4,\u202f4,\u202f7,\u202f10.  \n2. Look for a way to combine them so that a simple product gives 24, because 24 is a multiple of many small integers.  \n3. Notice that \\(4+4 = 8\\). If we could get a factor of 3 elsewhere, then \\(3 \\times 8 = 24\\).  \n4. The remaining numbers are 7 and 10. Their difference is \\(10-7 = 3\\).  \n5. Combine the two results with multiplication: \\((10-7) \\times (4+4) = 3 \\times 8 = 24\\).  \n6. All four numbers are used exactly once, and only the allowed operations (+,\u202f\u2212,\u202f*,\u202f/) are employed.\n\n**Final expression:** (10-7)*(4+4)",
+        "solved": true
+      },
+      {
+        "completion_tokens": 641,
+        "elapsed_seconds": 6.217008300000089,
+        "expression": "12 * (10 - 8) * (8 / 8)",
+        "numbers": [
+          8,
+          8,
+          10,
+          12
+        ],
+        "prompt_tokens": 125,
+        "reason": "number_usage_mismatch",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Look for a simple way to obtain the factor **2**, because \\(12 \\times 2 = 24\\).  \n2. Using the numbers **10**, **8**, and **8**, we can form  \n   \\[\n   10 - 8 = 2 .\n   \\]\n3. The remaining number **12** can be multiplied by this **2** to give \\(12 \\times 2 = 24\\).  \n4. We still have the second **8** left, which must be used without changing the value.  \n   Multiplying by \\(\\dfrac{8}{8}=1\\) keeps the total unchanged.  \n\nPutting it all together with parentheses to show the order:\n\n\\[\n12 \\times (10 - 8) \\times \\left(\\frac{8}{8}\\right) = 24 .\n\\]\n\n**Final expression:** 12 * (10 - 8) * (8 / 8)",
+        "solved": false
+      },
+      {
+        "completion_tokens": 837,
+        "elapsed_seconds": 6.507607999999891,
+        "expression": "((9*4)-12)*(4/4)",
+        "numbers": [
+          4,
+          4,
+          9,
+          12
+        ],
+        "prompt_tokens": 125,
+        "reason": "number_usage_mismatch",
+        "reasoning": "**Step\u2011by\u2011step reasoning**\n\n1. Start by pairing the numbers that multiply nicely:  \n   \\(9 \\times 4 = 36\\).\n\n2. Use the remaining numbers \\(12\\) and the other \\(4\\) to bring the result down to 24:  \n   \\(36 - 12 = 24\\).\n\n3. We still have one unused\u202f4. To keep the value unchanged we can multiply by a factor of\u202f1 made from the last\u202f4:  \n   \\(\\dfrac{4}{4} = 1\\).\n\n4. Multiply the current result (24) by this factor of\u202f1:  \n   \\(24 \\times 1 = 24\\).\n\nAll four numbers (4,\u202f4,\u202f9,\u202f12) have been used exactly once, and only the operations\u202f+,\u202f\u2212,\u202f\u00d7,\u202f\u00f7 (and parentheses) were employed.\n\n**Final expression:** ((9*4)-12)*(4/4)",
+        "solved": false
+      }
+    ],
+    "seed": 42,
+    "success_count": 74,
+    "success_rate_percent": 74.0
+  },
+  {
+    "api_errors": [
+      "Groq rate or quota limit reached (HTTP 429). Check account limits."
+    ],
+    "benchmark": "data/game24_901_1000.json",
+    "completion_tokens": 0,
+    "elapsed_seconds": 0.4528393999999025,
+    "estimated_cost_usd": 0.0,
+    "metadata": {
+      "benchmark_path": "data\\game24_901_1000.json",
+      "benchmark_sha256": "59fb20ca5cb6c7dc81b3ed4853d02ca5dc5ded079ba151b6bf8bebbe6285789d",
+      "benchmark_snapshot_utc": "2026-12-19T15:37:33.565620+00:00",
+      "benchmark_source_url": "https://www.4nums.com/game/difficulties/",
+      "model_id": "openai/gpt-oss-120b",
+      "pricing_source": "https://console.groq.com/docs/model/openai/gpt-oss-120b",
+      "pricing_usd_per_million_tokens": {
+        "input": 0.33,
+        "output": 0.71
+      },
+      "provider": "Groq",
+      "run_started_utc": "2026-12-20T14:31:42.638892+00:00",
+      "settings": {
+        "seed": 1234,
+        "solver": "cot"
+      },
+      "temperature": 0.7
+    },
+    "method": "CoT",
+    "problem_count": 100,
+    "prompt_tokens": 0,
+    "rows": [],
+    "seed": 1234,
+    "success_count": 0,
+    "success_rate_percent": 0.0
+  },
+  {
+    "api_errors": [
+      "Groq rate or quota limit reached (HTTP 429). Check account limits."
+    ],
+    "benchmark": "data/game24_901_1000.json",
+    "completion_tokens": 0,
+    "elapsed_seconds": 0.579514300000028,
+    "estimated_cost_usd": 0.0,
+    "metadata": {
+      "benchmark_path": "data\\game24_901_1000.json",
+      "benchmark_sha256": "59fb20ca5cb6c7dc81b3ed4853d02ca5dc5ded079ba151b6bf8bebbe6285789d",
+      "benchmark_snapshot_utc": "2026-12-19T15:37:33.565620+00:00",
+      "benchmark_source_url": "https://www.4nums.com/game/difficulties/",
+      "model_id": "openai/gpt-oss-120b",
+      "pricing_source": "https://console.groq.com/docs/model/openai/gpt-oss-120b",
+      "pricing_usd_per_million_tokens": {
+        "input": 0.33,
+        "output": 0.71
+      },
+      "provider": "Groq",
+      "run_started_utc": "2026-12-20T14:31:43.219771+00:00",
+      "settings": {
+        "seed": 2026,
+        "solver": "cot"
+      },
+      "temperature": 0.7
+    },
+    "method": "CoT",
+    "problem_count": 100,
+    "prompt_tokens": 0,
+    "rows": [],
+    "seed": 2026,
+    "success_count": 0,
+    "success_rate_percent": 0.0
+  }
+]
